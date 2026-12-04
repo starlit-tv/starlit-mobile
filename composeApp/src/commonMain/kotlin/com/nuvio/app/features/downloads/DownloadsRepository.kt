@@ -41,7 +41,9 @@ object DownloadsRepository {
     private val activeHandles = mutableMapOf<String, DownloadsTaskHandle>()
     private var pumpingQueue = false
     private val tokens = mutableMapOf<String, Long>()
-    private var generation = 0L
+    private val _localMediaGeneration = MutableStateFlow(0L)
+    internal val localMediaGeneration: StateFlow<Long> = _localMediaGeneration.asStateFlow()
+    private val generation: Long get() = _localMediaGeneration.value
     private var ordinal = 0L
     private var hasLoaded = false
     private var loadedProfile: Int? = null
@@ -449,7 +451,7 @@ object DownloadsRepository {
     }
 
     private fun invalidateTransfers() {
-        generation++
+        _localMediaGeneration.value = generation + 1
         desktopVerificationJob?.cancel()
         desktopVerificationJob = null
         tokens.clear()

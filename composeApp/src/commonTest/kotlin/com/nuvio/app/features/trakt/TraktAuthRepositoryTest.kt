@@ -7,7 +7,7 @@ import kotlin.test.assertTrue
 
 class TraktAuthRepositoryTest {
     @Test
-    fun `OAuth callbacks require an unexpired, exact pending state`() {
+    fun `OAuth callbacks require an unexpired and exact pending state`() {
         val now = 1_000_000L
         val state = "SecureRandomState-012345678901234567890123"
         assertTrue(validTraktCallbackState(state, state, now - 5_000, now))

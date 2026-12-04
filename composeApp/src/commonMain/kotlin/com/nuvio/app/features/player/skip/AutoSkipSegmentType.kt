@@ -31,7 +31,7 @@ internal fun List<SkipInterval>.autoSkipKeysCompletedBy(positionMs: Long): Set<S
 }
 
 internal fun SkipInterval.shouldAutoSkip(selectedTypes: Set<AutoSkipSegmentType>): Boolean =
-    startTime.isFinite() && endTime.isFinite() && startTime >= 0 && endTime > startTime &&
+    !isMobileFingerprint() && startTime.isFinite() && endTime.isFinite() && startTime >= 0 && endTime > startTime &&
         AutoSkipSegmentType.fromSkipIntervalType(type) in selectedTypes
 
 internal fun List<SkipInterval>.intervalsAtSeekPositions(fromMs: Long, toMs: Long): List<SkipInterval> =

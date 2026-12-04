@@ -26,6 +26,7 @@ jobs:
         run: |
           python3 scripts/check_ios_localizations.py
           xcrun swiftc -frontend -parse iosApp/iosApp/ContentView.swift
+          xcrun swiftc -frontend -parse iosApp/iosApp/Player/NativeFingerprintReader.swift
           xcrun swiftc -frontend -parse iosApp/DownloadsWidgetExtension/DownloadsLiveActivityWidget.swift
       - uses: actions/setup-java@v5
         with:
@@ -110,8 +111,65 @@ jobs:
           '-Dorg.gradle.jvmargs=-Xmx4096m -Dfile.encoding=UTF-8'
           '-Pkotlin.daemon.jvmargs=-Xmx3072m'
           --no-configuration-cache --no-daemon --console=plain
-      - name: Prepare checksum-verified Full P2P engine
-        run: bash scripts/prepare-ios-dependencies.sh --engine-only
+      - name: Link App Store iOS framework and run fingerprint simulator tests
+        run: >-
+          "$STARLIT_GRADLE_BIN" :composeApp:linkDebugFrameworkIosSimulatorArm64
+          :composeApp:iosSimulatorArm64Test --tests '*MobileFingerprintTest*'
+          -Pnuvio.ios.distribution=appstore
+          "-Pkotlin.native.home=${KOTLIN_NATIVE_HOME}"
+          '-Dorg.gradle.jvmargs=-Xmx4096m -Dfile.encoding=UTF-8'
+          '-Pkotlin.daemon.jvmargs=-Xmx3072m'
+          '-Pkotlin.native.jvmArgs=-Xmx4096m'
+          --max-workers=2 --no-configuration-cache --no-daemon --console=plain
+      - name: Verify iOS fingerprint test results
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          reports = Path("composeApp/build/test-results/iosSimulatorArm64Test")
+          suites = [
+              ET.parse(report).getroot()
+              for report in reports.glob("TEST-*.xml")
+          ]
+          cases = [
+              case for suite in suites for case in suite.iter("testcase")
+              if "MobileFingerprintTest" in case.get("classname", "")
+          ]
+          if len(cases) < 6 or any(
+              case.find(tag) is not None
+              for case in cases for tag in ("failure", "error", "skipped")
+          ):
+              raise SystemExit("iOS fingerprint test qualification failed")
+          print(f"Passed {len(cases)} iOS fingerprint tests")
+          PY
+      - name: Typecheck native fingerprint reader against ComposeApp
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk="$(xcrun --sdk iphonesimulator --show-sdk-path)"
+          framework="$PWD/composeApp/build/bin/iosSimulatorArm64/debugFramework"
+          test -f "$framework/ComposeApp.framework/Headers/ComposeApp.h"
+          xcrun --sdk iphonesimulator swiftc -typecheck \
+            -target arm64-apple-ios16.1-simulator -sdk "$sdk" -F "$framework" \
+            iosApp/iosApp/Player/NativeFingerprintReader.swift
+      - name: Prepare pinned iOS dependencies
+        run: bash scripts/prepare-ios-dependencies.sh
+      - name: Build unsigned App Store iOS simulator app
+        shell: bash
+        run: |
+          set -euo pipefail
+          framework="$PWD/composeApp/build/bin/iosSimulatorArm64/debugFramework"
+          # The verified Gradle invocation already linked this exact framework.
+          # Xcode's supported IDE override avoids running the Gradle wrapper twice.
+          NUVIO_IOS_DISTRIBUTION=appstore OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED=YES \
+            xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp \
+            -configuration Debug -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/starlit-ios-build" \
+            CODE_SIGNING_ALLOWED=NO \
+            "FRAMEWORK_SEARCH_PATHS=\$(inherited) $framework" build
+          test -d "$RUNNER_TEMP/starlit-ios-build/Build/Products/Debug-iphonesimulator/Nuvio.app"
       - name: Compile Full iOS simulator P2P integration
         run: >-
           "$STARLIT_GRADLE_BIN" :composeApp:compileKotlinIosSimulatorArm64

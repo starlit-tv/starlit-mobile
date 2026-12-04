@@ -37,6 +37,7 @@ import com.nuvio.app.features.player.skip.autoSkipKeysCompletedBy
 import com.nuvio.app.features.player.skip.shouldAutoSkip
 import com.nuvio.app.features.player.skip.internalSkipAction
 import com.nuvio.app.features.player.skip.intervalsAtSeekPositions
+import com.nuvio.app.features.player.skip.mergeMobileFingerprintIntervals
 import com.nuvio.app.features.streams.BingeGroupCacheRepository
 import com.nuvio.app.features.streams.StreamLinkCacheRepository
 import com.nuvio.app.features.streams.StreamItem
@@ -578,6 +579,7 @@ private fun PlayerScreenRuntime.BindPlayerUiVisibilityEffects() {
 
 @Composable
 private fun PlayerScreenRuntime.BindPlayerMetadataAndSkipEffects() {
+    BindMobileFingerprintEffects()
     val shuffleProfile by remember {
         EpisodeShuffleRepository.ensureLoaded()
         EpisodeShuffleRepository.uiState
@@ -672,6 +674,9 @@ private fun PlayerScreenRuntime.BindPlayerMetadataAndSkipEffects() {
 
     LaunchedEffect(
         providerSkipIntervals,
+        mobileFingerprintResult,
+        selectedAudioIndex,
+        activePlaybackKey,
         playerController,
         playerControllerSourceUrl,
         activeSourceUrl,
@@ -690,11 +695,14 @@ private fun PlayerScreenRuntime.BindPlayerMetadataAndSkipEffects() {
         // Some players publish container chapters shortly after the duration becomes available.
         repeat(3) { attempt ->
             val chapters = playerController?.getPlaybackChapters().orEmpty()
-            skipIntervals = resolvePlaybackSkipIntervals(
+            val trusted = resolvePlaybackSkipIntervals(
                 providerIntervals = providerSkipIntervals,
                 chapters = chapters,
                 durationMs = playbackSnapshot.durationMs,
                 isMovie = (contentType ?: parentMetaType).equals("movie", ignoreCase = true),
+            )
+            skipIntervals = mergeMobileFingerprintIntervals(
+                trusted, validMobileFingerprintIntervals(), playbackSnapshot.durationMs,
             )
             if (chapters.isNotEmpty() || attempt == 2) return@LaunchedEffect
             delay(1_000)
@@ -740,6 +748,7 @@ private fun PlayerScreenRuntime.BindPlayerMetadataAndSkipEffects() {
         }
         val current = skipIntervals.firstOrNull { interval ->
             positionSec >= interval.startTime && positionSec < interval.endTime &&
+                isCurrentSkipInterval(interval) &&
                 interval.internalSkipAction(skipIntervals, playbackSnapshot.durationMs) != null
         }
         if (current != activeSkipInterval) {
