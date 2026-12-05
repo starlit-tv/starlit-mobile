@@ -638,6 +638,9 @@ compose.resources {
 tasks.withType<Test>().configureEach {
     // Robolectric runtime JAR downloads from repo1.maven.org are rate-limited on hosted CI.
     systemProperty("robolectric.dependency.repo.url", "https://repo.maven.apache.org/maven2")
+    providers.environmentVariable("STARLIT_ROBOLECTRIC_MAVEN_LOCAL").orNull?.let {
+        systemProperty("maven.repo.local", it)
+    }
     // Tests may mutate account/download preferences. A fixed test-data
     // directory leaks fixtures into later runs and makes repeat executions fail.
     // Allocate a fresh task-owned directory before launching each test worker;

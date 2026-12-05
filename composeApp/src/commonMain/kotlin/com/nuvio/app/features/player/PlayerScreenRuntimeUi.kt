@@ -246,7 +246,8 @@ internal fun PlayerScreenRuntime.RenderPlayerRuntimeUi() {
         }
     }.orEmpty()
     val nativeSkipInterval = activeSkipInterval.takeIf {
-        initialLoadCompleted && !pausedOverlayVisible && !skipIntervalDismissed
+        initialLoadCompleted && !pausedOverlayVisible && !skipIntervalDismissed &&
+            it != null && isCurrentSkipInterval(it)
     }
     val nativeSkipAction = nativeSkipInterval?.internalSkipAction(skipIntervals, playbackSnapshot.durationMs)
     val nextEpisodeForControls = nextEpisodeInfo.takeIf { 
@@ -1309,6 +1310,7 @@ internal fun PlayerScreenRuntime.handlePlayerControlsEvent(type: String, value: 
         "submitIntroCommit" -> submitIntroFromPlayerControls()
         "skipInterval" -> {
             val interval = activeSkipInterval ?: return true
+            if (!isCurrentSkipInterval(interval)) return true
             val durationMs = playbackSnapshot.durationMs
             val action = interval.internalSkipAction(skipIntervals, durationMs) ?: return true
             val seekMs = if (durationMs > 0L) action.targetMs.coerceAtMost(durationMs - 1) else action.targetMs
@@ -2020,11 +2022,13 @@ private fun BoxScope.RenderPlaybackOverlays(
             renderedGestureFeedback = renderedGestureFeedback,
             initialLoadCompleted = initialLoadCompleted,
             pausedOverlayVisible = pausedOverlayVisible,
-            activeSkipInterval = activeSkipInterval.takeUnless { isDesktop },
-            skipsToPostCredits = activeSkipInterval?.internalSkipAction(skipIntervals, playbackSnapshot.durationMs)?.skipsToPostCredits == true,
+            activeSkipInterval = activeSkipInterval?.takeIf { !isDesktop && isCurrentSkipInterval(it) },
+            skipsToPostCredits = activeSkipInterval?.takeIf { isCurrentSkipInterval(it) }
+                ?.internalSkipAction(skipIntervals, playbackSnapshot.durationMs)?.skipsToPostCredits == true,
             skipIntervalDismissed = skipIntervalDismissed,
             controlsVisible = controlsVisible,
             onSkipInterval = { interval ->
+                if (!isCurrentSkipInterval(interval)) return@PlayerPlaybackOverlays
                 val durationMs = playbackSnapshot.durationMs
                 val rawMs = interval.internalSkipAction(skipIntervals, durationMs)?.targetMs ?: return@PlayerPlaybackOverlays
                 val seekMs = if (durationMs > 0L) rawMs.coerceAtMost(durationMs - 1) else rawMs

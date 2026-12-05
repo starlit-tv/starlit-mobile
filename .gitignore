@@ -39,6 +39,7 @@ PERFORMANCE_FINDINGS.md
 scripts/*
 !scripts/sign-ios-device-app.py
 !scripts/probe-torrent-stream.mjs
+!scripts/prepare-robolectric-sdk.sh
 iosApp/Configuration/DeviceSigning.local.json
 
 # Local MPVKit iOS build environment (sparse APFS image, see MPVKit docs)
