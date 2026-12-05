@@ -1597,6 +1597,14 @@ object WatchProgressRepository {
             ContinueWatchingPreferencesRepository.removeDismissedNextUpKeysForContent(entry.parentMetaId)
         }
 
+        if (syncRemote && progressProvider == null && entry.isCompleted && entry.durationMs <= 0L) {
+            // The progress sync protocol has no completion flag for a 0/0 row.
+            // Preserve completion in watched history and remove any obsolete resume point.
+            clearProgress(videoId = entry.videoId, parentMetaId = entry.parentMetaId)
+            WatchingActions.onProgressEntryUpdated(entry)
+            return
+        }
+
         upsertLocalEntryAndMarkDirty(entry)
         progressProvider?.applyOptimisticProgress(entry)
         publish()

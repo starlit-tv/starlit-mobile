@@ -3505,4 +3505,11 @@
     </plurals>
     <string name="downloads_desktop_parallel_title">Descărcări simultane</string>
     <string name="downloads_desktop_choose_folder">Alege folderul de descărcări</string>
+    <string name="calendar_title">Calendar</string>
+    <string name="calendar_view_month">Lună</string>
+    <string name="calendar_view_agenda">Agendă</string>
+    <string name="calendar_no_releases">Nu există episoade cu dată de lansare în această perioadă.</string>
+    <string name="calendar_no_shows">Salvează un serial sau începe să îl urmărești pentru a-i vedea programul.</string>
+    <string name="calendar_load_error">Unele date de lansare nu au putut fi încărcate.</string>
+    <string name="calendar_limited">Sunt afișate până la %1$d seriale recente și salvate.</string>
 </resources>

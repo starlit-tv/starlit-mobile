@@ -10,6 +10,8 @@ import androidx.compose.ui.window.DialogProperties
 import platform.Foundation.NSNotificationCenter
 import platform.MediaPlayer.MPVolumeView
 import platform.UIKit.UIApplication
+import platform.UIKit.UIApplicationDidBecomeActiveNotification
+import platform.UIKit.UIApplicationWillResignActiveNotification
 import platform.UIKit.UIControlEventValueChanged
 import platform.UIKit.UIScreen
 import platform.UIKit.UISlider
@@ -86,7 +88,20 @@ internal actual fun rememberPlatformPlayerGestureController(): PlayerGestureCont
     val controller = remember { IOSPlayerGestureController() }
 
     DisposableEffect(controller) {
+        val notifications = NSNotificationCenter.defaultCenter
+        val resignObserver = notifications.addObserverForName(
+            name = UIApplicationWillResignActiveNotification,
+            `object` = null,
+            queue = null,
+        ) { _ -> controller.restoreBrightness() }
+        val activeObserver = notifications.addObserverForName(
+            name = UIApplicationDidBecomeActiveNotification,
+            `object` = null,
+            queue = null,
+        ) { _ -> controller.reapplyBrightness() }
         onDispose {
+            notifications.removeObserver(resignObserver)
+            notifications.removeObserver(activeObserver)
             controller.restoreBrightness()
         }
     }
@@ -99,15 +114,17 @@ private class IOSPlayerGestureController : PlayerGestureController {
         hidden = true
         alpha = 0.01
     }
-    private val originalBrightness = UIScreen.mainScreen.brightness
-    private var brightnessRestored = false
+    private val brightness = IosPlayerBrightnessSession(
+        read = { UIScreen.mainScreen.brightness },
+        write = { UIScreen.mainScreen.brightness = it },
+    )
 
     override fun currentBrightness(): Float =
         UIScreen.mainScreen.brightness.toFloat().coerceIn(0f, 1f)
 
     override fun setBrightness(level: Float): Float {
         val target = level.coerceIn(0f, 1f)
-        UIScreen.mainScreen.brightness = target.toDouble()
+        brightness.set(target.toDouble())
         return target
     }
 
@@ -133,8 +150,10 @@ private class IOSPlayerGestureController : PlayerGestureController {
     }
 
     fun restoreBrightness() {
-        if (brightnessRestored) return
-        brightnessRestored = true
-        UIScreen.mainScreen.brightness = originalBrightness
+        brightness.restore()
+    }
+
+    fun reapplyBrightness() {
+        brightness.reapply()
     }
 }

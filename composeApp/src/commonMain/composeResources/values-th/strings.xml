@@ -3508,4 +3508,11 @@
     </plurals>
     <string name="downloads_desktop_parallel_title">ดาวน์โหลดพร้อมกัน</string>
     <string name="downloads_desktop_choose_folder">เลือกโฟลเดอร์ดาวน์โหลด</string>
+    <string name="calendar_title">ปฏิทิน</string>
+    <string name="calendar_view_month">เดือน</string>
+    <string name="calendar_view_agenda">กำหนดการ</string>
+    <string name="calendar_no_releases">ไม่มีตอนที่ระบุวันเผยแพร่ในช่วงเวลานี้</string>
+    <string name="calendar_no_shows">บันทึกซีรีส์หรือเริ่มรับชมเพื่อดูกำหนดการ</string>
+    <string name="calendar_load_error">ไม่สามารถโหลดวันเผยแพร่บางรายการได้</string>
+    <string name="calendar_limited">แสดงซีรีส์ล่าสุดและที่บันทึกไว้สูงสุด %1$d เรื่อง</string>
 </resources>

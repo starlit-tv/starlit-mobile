@@ -71,6 +71,38 @@ class SubtitleSelectionModelTest {
     }
 
     @Test
+    fun preferredOnlyModeKeepsUnknownLanguagesAndAllLanguagesWithoutTargets() {
+        val tracks = listOf(
+            subtitleTrack(index = 0, language = "en"),
+            subtitleTrack(index = 1, language = "ja"),
+            subtitleTrack(index = 2, language = "und"),
+        )
+        fun languages(preferred: String, device: List<String> = emptyList()) = buildSubtitleLanguageItems(
+            subtitleTracks = tracks,
+            addonSubtitles = emptyList(),
+            preferredLanguage = preferred,
+            secondaryPreferredLanguage = null,
+            showOnlyPreferredLanguages = true,
+            selectedLanguageKey = SubtitleOffLanguageKey,
+            deviceLanguages = device,
+        ).map { it.key }
+
+        assertEquals(listOf(SubtitleOffLanguageKey, "en", SubtitleUnknownLanguageKey), languages("en"))
+        assertEquals(
+            listOf(SubtitleOffLanguageKey, "en", "ja", SubtitleUnknownLanguageKey),
+            languages(SubtitleLanguageOption.NONE),
+        )
+        assertEquals(
+            listOf(SubtitleOffLanguageKey, "ja", SubtitleUnknownLanguageKey),
+            languages(SubtitleLanguageOption.DEVICE, listOf("ja")),
+        )
+        assertEquals(
+            listOf(SubtitleOffLanguageKey, "en", "ja", SubtitleUnknownLanguageKey),
+            languages(SubtitleLanguageOption.DEVICE),
+        )
+    }
+
+    @Test
     fun combinesBuiltInAndAddonOptionsWithoutDuplicateAddons() {
         val track = subtitleTrack(index = 2, language = "en")
         val addon = addonSubtitle(id = "main", language = "en")

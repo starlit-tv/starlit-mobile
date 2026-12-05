@@ -62,6 +62,7 @@ internal fun buildSubtitleLanguageItems(
     secondaryPreferredLanguage: String?,
     showOnlyPreferredLanguages: Boolean,
     selectedLanguageKey: String,
+    deviceLanguages: List<String> = DeviceLanguagePreferences.preferredLanguageCodes(),
 ): List<SubtitleLanguageItem> {
     val counts = linkedMapOf<String, Int>()
     subtitleTracks.forEach { track ->
@@ -73,13 +74,18 @@ internal fun buildSubtitleLanguageItems(
         counts[key] = (counts[key] ?: 0) + 1
     }
 
-    val preferredOrder = listOfNotNull(
-        preferredLanguage.toPreferredSubtitleKey(),
-        secondaryPreferredLanguage.toPreferredSubtitleKey(),
-    ).distinct()
+    val preferredOrder = resolvePreferredSubtitleLanguageTargets(
+        preferredLanguage,
+        secondaryPreferredLanguage,
+        deviceLanguages,
+    ).mapNotNull { it.toPreferredSubtitleKey() }.distinct()
     val preferredKeys = preferredOrder.toSet()
     val visibleEntries = counts.entries.filter { entry ->
-        !showOnlyPreferredLanguages || entry.key in preferredKeys || entry.key == selectedLanguageKey
+        !showOnlyPreferredLanguages ||
+            preferredKeys.isEmpty() ||
+            entry.key in preferredKeys ||
+            entry.key == selectedLanguageKey ||
+            entry.key == SubtitleUnknownLanguageKey
     }
     val sortedEntries = visibleEntries.sortedWith(
         compareBy<Map.Entry<String, Int>>(
@@ -162,6 +168,7 @@ internal fun selectedSubtitleOptionId(
 internal fun subtitleLanguageKey(language: String?): String {
     val normalized = normalizeLanguageCode(language) ?: return SubtitleUnknownLanguageKey
     return when (normalized) {
+        "und", "unk", "unknown" -> SubtitleUnknownLanguageKey
         "pt-br", "es-419" -> normalized
         else -> normalized.substringBefore('-').ifBlank { SubtitleUnknownLanguageKey }
     }

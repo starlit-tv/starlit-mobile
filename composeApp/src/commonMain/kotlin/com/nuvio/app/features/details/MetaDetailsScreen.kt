@@ -225,6 +225,8 @@ fun MetaDetailsScreen(
     sharedTransitionScope: SharedTransitionScope? = null,
     animatedVisibilityScope: AnimatedVisibilityScope? = null,
     modifier: Modifier = Modifier,
+    initialEpisodeSeason: Int? = null,
+    initialEpisodeNumber: Int? = null,
 ) {
     val playbackAvailability = rememberPlaybackAvailability()
     val pcRemoteConnected by DesktopRemote.connected.collectAsStateWithLifecycle()
@@ -739,8 +741,8 @@ fun MetaDetailsScreen(
                 val episodeListSeasons = remember(episodeListGroupedEpisodes) {
                     episodeListGroupedEpisodes.keys.sortedBy(::seasonSortKey)
                 }
-                var selectedEpisodeListSeason by rememberSaveable(meta.id) {
-                    mutableStateOf<Int?>(null)
+                var selectedEpisodeListSeason by rememberSaveable(meta.id, initialEpisodeSeason) {
+                    mutableStateOf(initialEpisodeSeason)
                 }
                 val defaultEpisodeListSeason = seriesAction?.seasonNumber
                     ?.takeIf { it in episodeListGroupedEpisodes }
@@ -1424,6 +1426,8 @@ fun MetaDetailsScreen(
                                     showManualPlayOption = showManualPlayOption,
                                     preferredEpisodeSeasonNumber = seriesAction?.seasonNumber,
                                     preferredEpisodeNumber = seriesAction?.episodeNumber,
+                                    initialEpisodeSeason = initialEpisodeSeason,
+                                    initialEpisodeNumber = initialEpisodeNumber,
                                     hasProductionSection = hasProductionSection,
                                     hasTrailersSection = hasTrailersSection,
                                     hasEpisodes = hasEpisodes,
@@ -1635,6 +1639,8 @@ fun MetaDetailsScreen(
                                     showManualPlayOption = showManualPlayOption,
                                     preferredEpisodeSeasonNumber = seriesAction?.seasonNumber,
                                     preferredEpisodeNumber = seriesAction?.episodeNumber,
+                                    initialEpisodeSeason = initialEpisodeSeason,
+                                    initialEpisodeNumber = initialEpisodeNumber,
                                     hasProductionSection = hasProductionSection,
                                     hasTrailersSection = hasTrailersSection,
                                     hasEpisodes = hasEpisodes,
@@ -2416,6 +2422,8 @@ private fun LazyListScope.configuredMetaSectionItems(
     showManualPlayOption: Boolean,
     preferredEpisodeSeasonNumber: Int?,
     preferredEpisodeNumber: Int?,
+    initialEpisodeSeason: Int?,
+    initialEpisodeNumber: Int?,
     hasProductionSection: Boolean,
     hasTrailersSection: Boolean,
     hasEpisodes: Boolean,
@@ -2454,6 +2462,34 @@ private fun LazyListScope.configuredMetaSectionItems(
     animatedVisibilityScope: AnimatedVisibilityScope?,
 ) {
     val enabledItems = settings.items.filter { it.enabled }
+    // Calendar navigation can reach a specific episode even when the user's
+    // normal layout hides the episode section or uses the vertical list.
+    val focusedEpisode = initialEpisodeSeason?.let { season ->
+        meta.videos.firstOrNull { it.season == season && it.episode == initialEpisodeNumber }
+    }
+    if (focusedEpisode != null) {
+        item(key = "calendar-focused-episode", contentType = "detail-episode") {
+            DetailSectionContainer(
+                horizontalPadding = contentHorizontalPadding,
+                contentMaxWidth = contentMaxWidth,
+                bottomPadding = 12.dp,
+            ) {
+                DetailSeriesListEpisode(
+                    meta = meta,
+                    episode = focusedEpisode,
+                    progressByVideoId = progressByVideoId,
+                    watchedKeys = watchedKeys,
+                    episodeRatings = episodeImdbRatings,
+                    episodeRatingsVisibility = settings.episodeRatingsVisibility,
+                    blurUnwatchedEpisodes = blurUnwatchedEpisodes,
+                    onEpisodeClick = onEpisodeClick,
+                    onEpisodeLongPress = onEpisodeLongPress,
+                    isUpNext = focusedEpisode.season == preferredEpisodeSeasonNumber &&
+                        focusedEpisode.episode == preferredEpisodeNumber,
+                )
+            }
+        }
+    }
     fun sectionHasContent(key: MetaScreenSectionKey): Boolean =
         metaSectionHasContent(
             key = key,
@@ -2503,6 +2539,8 @@ private fun LazyListScope.configuredMetaSectionItems(
                     showManualPlayOption = showManualPlayOption,
                     preferredEpisodeSeasonNumber = preferredEpisodeSeasonNumber,
                     preferredEpisodeNumber = preferredEpisodeNumber,
+                    initialEpisodeSeason = initialEpisodeSeason,
+                    initialEpisodeNumber = initialEpisodeNumber,
                     hasProductionSection = hasProductionSection,
                     hasTrailersSection = hasTrailersSection,
                     hasEpisodes = hasEpisodes,
@@ -2762,6 +2800,8 @@ private fun ConfiguredMetaSections(
     showManualPlayOption: Boolean,
     preferredEpisodeSeasonNumber: Int?,
     preferredEpisodeNumber: Int?,
+    initialEpisodeSeason: Int?,
+    initialEpisodeNumber: Int?,
     hasProductionSection: Boolean,
     hasTrailersSection: Boolean,
     hasEpisodes: Boolean,
@@ -2904,6 +2944,8 @@ private fun ConfiguredMetaSections(
                         horizontalScrollPadding = horizontalScrollPadding,
                         preferredSeasonNumber = preferredEpisodeSeasonNumber,
                         preferredEpisodeNumber = preferredEpisodeNumber,
+                        initialEpisodeSeason = initialEpisodeSeason,
+                        initialEpisodeNumber = initialEpisodeNumber,
                         episodeCardStyle = settings.episodeCardStyle,
                         progressByVideoId = progressByVideoId,
                         watchedKeys = watchedKeys,

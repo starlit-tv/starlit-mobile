@@ -3490,4 +3490,11 @@
     </plurals>
     <string name="downloads_desktop_parallel_title">بارگیری‌های هم‌زمان</string>
     <string name="downloads_desktop_choose_folder">پوشهٔ بارگیری‌ها را انتخاب کنید</string>
+    <string name="calendar_title">تقویم</string>
+    <string name="calendar_view_month">ماه</string>
+    <string name="calendar_view_agenda">برنامه</string>
+    <string name="calendar_no_releases">در این بازه هیچ قسمتی با تاریخ انتشار مشخص وجود ندارد.</string>
+    <string name="calendar_no_shows">برای دیدن برنامه پخش، سریالی را ذخیره کنید یا تماشای آن را آغاز کنید.</string>
+    <string name="calendar_load_error">بارگیری برخی تاریخ‌های انتشار ممکن نبود.</string>
+    <string name="calendar_limited">حداکثر %1$d سریال اخیر و ذخیره‌شده نمایش داده می‌شود.</string>
 </resources>

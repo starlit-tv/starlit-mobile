@@ -11,6 +11,7 @@ Nuvio release.
 - [Release notes](docs/RELEASE-NOTES.md)
 - [Tracking provider configuration](docs/TRACKING-PROVIDERS.md)
 - [Localization](docs/LOCALIZATION.md)
+- [Episode release calendar](docs/EPISODE-CALENDAR.md)
 
 ## Install and update
 

@@ -3501,4 +3501,11 @@ Du bruker denne funksjonen helt på eget ansvar. P2P kan deaktiveres når som he
     </plurals>
     <string name="downloads_desktop_parallel_title">Samtidige nedlastinger</string>
     <string name="downloads_desktop_choose_folder">Velg nedlastingsmappe</string>
+    <string name="calendar_title">Kalender</string>
+    <string name="calendar_view_month">Måned</string>
+    <string name="calendar_view_agenda">Agenda</string>
+    <string name="calendar_no_releases">Ingen episoder med utgivelsesdato i denne perioden.</string>
+    <string name="calendar_no_shows">Lagre en serie eller begynn å se på den for å se sendeplanen.</string>
+    <string name="calendar_load_error">Noen utgivelsesdatoer kunne ikke lastes inn.</string>
+    <string name="calendar_limited">Viser opptil %1$d nylige og lagrede serier.</string>
 </resources>

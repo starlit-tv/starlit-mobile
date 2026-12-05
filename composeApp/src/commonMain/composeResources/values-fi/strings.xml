@@ -3486,4 +3486,11 @@
     </plurals>
     <string name="downloads_desktop_parallel_title">Samanaikaiset lataukset</string>
     <string name="downloads_desktop_choose_folder">Valitse latauskansio</string>
+    <string name="calendar_title">Kalenteri</string>
+    <string name="calendar_view_month">Kuukausi</string>
+    <string name="calendar_view_agenda">Aikataulu</string>
+    <string name="calendar_no_releases">Tällä ajanjaksolla ei ole jaksoja, joilla on julkaisupäivä.</string>
+    <string name="calendar_no_shows">Tallenna sarja tai aloita sen katselu nähdäksesi sen aikataulun.</string>
+    <string name="calendar_load_error">Joitakin julkaisupäiviä ei voitu ladata.</string>
+    <string name="calendar_limited">Näytetään enintään %1$d viimeksi katsottua ja tallennettua sarjaa.</string>
 </resources>

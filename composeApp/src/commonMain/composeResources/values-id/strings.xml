@@ -3480,4 +3480,11 @@
     </plurals>
     <string name="downloads_desktop_parallel_title">Unduhan serentak</string>
     <string name="downloads_desktop_choose_folder">Pilih folder unduhan</string>
+    <string name="calendar_title">Kalender</string>
+    <string name="calendar_view_month">Bulan</string>
+    <string name="calendar_view_agenda">Agenda</string>
+    <string name="calendar_no_releases">Tidak ada episode dengan tanggal rilis pada periode ini.</string>
+    <string name="calendar_no_shows">Simpan serial atau mulai menontonnya untuk melihat jadwalnya.</string>
+    <string name="calendar_load_error">Beberapa tanggal rilis tidak dapat dimuat.</string>
+    <string name="calendar_limited">Menampilkan hingga %1$d serial terbaru dan tersimpan.</string>
 </resources>
