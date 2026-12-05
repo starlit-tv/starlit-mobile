@@ -3547,4 +3547,11 @@
     </plurals>
     <string name="downloads_desktop_parallel_title">Souběžná stahování</string>
     <string name="downloads_desktop_choose_folder">Vyberte složku pro stahování</string>
+    <string name="calendar_title">Kalendář</string>
+    <string name="calendar_view_month">Měsíc</string>
+    <string name="calendar_view_agenda">Přehled</string>
+    <string name="calendar_no_releases">V tomto období nejsou epizody s datem vydání.</string>
+    <string name="calendar_no_shows">Uložte seriál nebo ho začněte sledovat, abyste viděli jeho plán.</string>
+    <string name="calendar_load_error">Některá data vydání se nepodařilo načíst.</string>
+    <string name="calendar_limited">Zobrazuje se až %1$d nedávných a uložených seriálů.</string>
 </resources>

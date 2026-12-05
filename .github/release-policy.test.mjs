@@ -47,3 +47,25 @@ test('mobile versions must match across Android and iOS', () => {
   assert.throws(() => validateIosVersion('MARKETING_VERSION=2.0.0\nCURRENT_PROJECT_VERSION=138\n', expected), /must match/);
   assert.throws(() => validateIosVersion('MARKETING_VERSION=2.0.0\n', expected), /Expected one/);
 });
+
+test('Android builds use the isolated reusable signer and explicit publication', () => {
+  const builder = readFileSync(new URL('./workflows/android-build-sign.yml', import.meta.url), 'utf8');
+  const release = readFileSync(new URL('./workflows/android-release.yml', import.meta.url), 'utf8');
+  assert.match(builder, /workflow_call:/);
+  assert.match(builder, /repository: starlit-tv\/starlit-mobile/);
+  assert.match(builder, /persist-credentials: false/);
+  assert.ok(builder.includes('test "$actual" = "$RELEASE_SOURCE_SHA"'));
+  assert.ok(builder.includes('test "$actual" = "$(git rev-parse origin/Dev)"'));
+  const signing = builder.split('  sign:\n')[1];
+  assert.ok(signing, 'signing must be a separate job');
+  assert.doesNotMatch(signing, /actions\/checkout|gradlew|contents: write/);
+  assert.ok(signing.includes('test "$actual" = "$expected"'));
+  assert.ok(signing.includes('unsigned/SOURCE-COMMIT.txt'));
+  assert.ok(signing.includes('path: release/*'));
+  assert.doesNotMatch(builder, /gh release create/);
+  assert.match(release, /workflow_dispatch:/);
+  assert.doesNotMatch(release, /^  push:/m);
+  assert.match(release, /uses: \.\/\.github\/workflows\/android-build-sign.yml/);
+  assert.match(release, /needs: build-and-sign/);
+  assert.ok(release.includes('test "$source" = "$(gh api "repos/$GITHUB_REPOSITORY/commits/$RELEASE_TAG" --jq .sha)"'));
+});

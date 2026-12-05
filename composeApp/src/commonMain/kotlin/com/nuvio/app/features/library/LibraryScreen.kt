@@ -53,6 +53,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Refresh
@@ -132,6 +133,7 @@ fun LibraryScreen(
     onCloudFilePlay: ((CloudLibraryItem, CloudLibraryFile) -> Unit)? = null,
     onConnectCloudClick: (() -> Unit)? = null,
     onDownloadsClick: (() -> Unit)? = null,
+    onCalendarClick: (() -> Unit)? = null,
     disintegrationRequest: DisintegrationRequest<String>? = null,
     headerAccessory: (@Composable () -> Unit)? = null,
 ) {
@@ -461,6 +463,15 @@ fun LibraryScreen(
                                                 tint = MaterialTheme.nuvio.colors.textSecondary,
                                             )
                                         }
+                                    }
+                                }
+                                if (onCalendarClick != null) {
+                                    IconButton(onClick = onCalendarClick) {
+                                        Icon(
+                                            Icons.Rounded.CalendarMonth,
+                                            contentDescription = stringResource(Res.string.calendar_title),
+                                            tint = MaterialTheme.nuvio.colors.textSecondary,
+                                        )
                                     }
                                 }
                                 if (onDownloadsClick != null) {

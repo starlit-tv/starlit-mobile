@@ -3548,4 +3548,11 @@
     </plurals>
     <string name="downloads_desktop_parallel_title">Одночасні завантаження</string>
     <string name="downloads_desktop_choose_folder">Виберіть папку для завантажень</string>
+    <string name="calendar_title">Календар</string>
+    <string name="calendar_view_month">Місяць</string>
+    <string name="calendar_view_agenda">Розклад</string>
+    <string name="calendar_no_releases">У цей період немає епізодів із відомою датою виходу.</string>
+    <string name="calendar_no_shows">Збережіть серіал або почніть його дивитися, щоб побачити розклад.</string>
+    <string name="calendar_load_error">Не вдалося завантажити деякі дати виходу.</string>
+    <string name="calendar_limited">Показано до %1$d нещодавніх і збережених серіалів.</string>
 </resources>

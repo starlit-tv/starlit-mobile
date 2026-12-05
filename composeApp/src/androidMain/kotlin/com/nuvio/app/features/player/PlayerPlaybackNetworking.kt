@@ -30,6 +30,7 @@ internal object PlayerPlaybackNetworking {
             .followSslRedirects(true)
             .retryOnConnectionFailure(true)
             .addInterceptor(SentryNetworkBreadcrumbInterceptor())
+            .addInterceptor(PlaybackUserAgentFallbackInterceptor())
             .build()
     }
 

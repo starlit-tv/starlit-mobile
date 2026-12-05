@@ -3481,4 +3481,11 @@
     </plurals>
     <string name="downloads_desktop_parallel_title">동시 다운로드</string>
     <string name="downloads_desktop_choose_folder">다운로드 폴더 선택</string>
+    <string name="calendar_title">캘린더</string>
+    <string name="calendar_view_month">월</string>
+    <string name="calendar_view_agenda">일정</string>
+    <string name="calendar_no_releases">이 기간에 공개 날짜가 정해진 에피소드가 없습니다.</string>
+    <string name="calendar_no_shows">시리즈를 저장하거나 시청을 시작하면 공개 일정을 볼 수 있습니다.</string>
+    <string name="calendar_load_error">일부 공개 날짜를 불러오지 못했습니다.</string>
+    <string name="calendar_limited">최근 시청한 시리즈와 저장한 시리즈를 최대 %1$d개 표시합니다.</string>
 </resources>

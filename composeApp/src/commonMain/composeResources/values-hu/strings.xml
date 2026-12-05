@@ -3496,4 +3496,11 @@
     </plurals>
     <string name="downloads_desktop_parallel_title">Egyidejű letöltések</string>
     <string name="downloads_desktop_choose_folder">Válassz letöltési mappát</string>
+    <string name="calendar_title">Naptár</string>
+    <string name="calendar_view_month">Hónap</string>
+    <string name="calendar_view_agenda">Ütemterv</string>
+    <string name="calendar_no_releases">Ebben az időszakban nincs ismert megjelenési dátumú epizód.</string>
+    <string name="calendar_no_shows">Ments egy sorozatot vagy kezdd el nézni, hogy lásd az ütemtervét.</string>
+    <string name="calendar_load_error">Néhány megjelenési dátumot nem sikerült betölteni.</string>
+    <string name="calendar_limited">Legfeljebb %1$d nemrég nézett és mentett sorozat jelenik meg.</string>
 </resources>

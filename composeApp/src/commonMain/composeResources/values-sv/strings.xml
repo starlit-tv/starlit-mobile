@@ -3494,4 +3494,11 @@
     </plurals>
     <string name="downloads_desktop_parallel_title">Samtidiga nedladdningar</string>
     <string name="downloads_desktop_choose_folder">Välj nedladdningsmapp</string>
+    <string name="calendar_title">Kalender</string>
+    <string name="calendar_view_month">Månad</string>
+    <string name="calendar_view_agenda">Agenda</string>
+    <string name="calendar_no_releases">Inga avsnitt med utgivningsdatum under den här perioden.</string>
+    <string name="calendar_no_shows">Spara en serie eller börja titta på den för att se dess schema.</string>
+    <string name="calendar_load_error">Vissa utgivningsdatum kunde inte läsas in.</string>
+    <string name="calendar_limited">Visar upp till %1$d senaste och sparade serier.</string>
 </resources>

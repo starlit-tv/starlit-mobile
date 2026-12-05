@@ -116,6 +116,8 @@ fun DetailSeriesContent(
     onEpisodeClick: ((MetaVideo) -> Unit)? = null,
     onEpisodeLongPress: ((MetaVideo) -> Unit)? = null,
     onSeasonLongPress: ((Int) -> Unit)? = null,
+    initialEpisodeSeason: Int? = null,
+    initialEpisodeNumber: Int? = null,
 ) {
     val hasVideos = meta.videos.isNotEmpty()
     if (meta.type != "series" && !hasVideos) return
@@ -168,10 +170,11 @@ fun DetailSeriesContent(
     }
 
     val seasons = groupedEpisodes.keys.sortedBy(::seasonSortKey)
-    val defaultSeason = preferredSeasonNumber
+    val defaultSeason = initialEpisodeSeason?.takeIf { it in groupedEpisodes }
+        ?: preferredSeasonNumber
         ?.takeIf { it in groupedEpisodes }
         ?: seasons.first()
-    var selectedSeasonOverride by rememberSaveable(meta.id) { mutableStateOf<Int?>(null) }
+    var selectedSeasonOverride by rememberSaveable(meta.id, initialEpisodeSeason) { mutableStateOf<Int?>(null) }
     val currentSeason = selectedSeasonOverride
         ?.takeIf { it in groupedEpisodes }
         ?: defaultSeason
@@ -242,8 +245,8 @@ fun DetailSeriesContent(
                             blurUnwatchedEpisodes = blurUnwatchedEpisodes,
                             preferredEpisodeNumber = preferredEpisodeNumberForSeason(
                                 displayedSeasonNumber = seasonForContent,
-                                preferredSeasonNumber = preferredSeasonNumber,
-                                preferredEpisodeNumber = preferredEpisodeNumber,
+                                preferredSeasonNumber = initialEpisodeSeason ?: preferredSeasonNumber,
+                                preferredEpisodeNumber = initialEpisodeNumber ?: preferredEpisodeNumber,
                             ),
                             onEpisodeClick = onEpisodeClick,
                             onEpisodeLongPress = onEpisodeLongPress,

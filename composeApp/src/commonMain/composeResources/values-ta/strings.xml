@@ -3493,4 +3493,11 @@
     </plurals>
     <string name="downloads_desktop_parallel_title">ஒரே நேரத்தில் பதிவிறக்கங்கள்</string>
     <string name="downloads_desktop_choose_folder">பதிவிறக்கக் கோப்புறையைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="calendar_title">நாள்காட்டி</string>
+    <string name="calendar_view_month">மாதம்</string>
+    <string name="calendar_view_agenda">நிகழ்ச்சி நிரல்</string>
+    <string name="calendar_no_releases">இந்தக் காலத்தில் வெளியீட்டுத் தேதி உள்ள அத்தியாயங்கள் இல்லை.</string>
+    <string name="calendar_no_shows">அட்டவணையைப் பார்க்க ஒரு தொடரைச் சேமிக்கவும் அல்லது பார்க்கத் தொடங்கவும்.</string>
+    <string name="calendar_load_error">சில வெளியீட்டுத் தேதிகளை ஏற்ற முடியவில்லை.</string>
+    <string name="calendar_limited">சமீபத்தில் பார்த்த மற்றும் சேமித்த தொடர்களில் அதிகபட்சம் %1$d காட்டப்படுகின்றன.</string>
 </resources>

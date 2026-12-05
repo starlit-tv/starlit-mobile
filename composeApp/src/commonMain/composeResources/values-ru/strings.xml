@@ -3551,4 +3551,11 @@
     </plurals>
     <string name="downloads_desktop_parallel_title">Одновременные загрузки</string>
     <string name="downloads_desktop_choose_folder">Выберите папку для загрузок</string>
+    <string name="calendar_title">Календарь</string>
+    <string name="calendar_view_month">Месяц</string>
+    <string name="calendar_view_agenda">Расписание</string>
+    <string name="calendar_no_releases">В этот период нет серий с известной датой выхода.</string>
+    <string name="calendar_no_shows">Сохраните сериал или начните смотреть его, чтобы увидеть расписание.</string>
+    <string name="calendar_load_error">Не удалось загрузить некоторые даты выхода.</string>
+    <string name="calendar_limited">Показано до %1$d недавних и сохранённых сериалов.</string>
 </resources>

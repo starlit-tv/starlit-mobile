@@ -3512,4 +3512,11 @@
     </plurals>
     <string name="downloads_desktop_parallel_title">Download simultanei</string>
     <string name="downloads_desktop_choose_folder">Scegli la cartella dei download</string>
+    <string name="calendar_title">Calendario</string>
+    <string name="calendar_view_month">Mese</string>
+    <string name="calendar_view_agenda">Agenda</string>
+    <string name="calendar_no_releases">Non ci sono episodi con una data di uscita in questo periodo.</string>
+    <string name="calendar_no_shows">Salva una serie o inizia a guardarla per vedere il suo calendario.</string>
+    <string name="calendar_load_error">Non è stato possibile caricare alcune date di uscita.</string>
+    <string name="calendar_limited">Vengono mostrate fino a %1$d serie recenti e salvate.</string>
 </resources>

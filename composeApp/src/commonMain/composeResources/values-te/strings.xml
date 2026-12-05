@@ -3490,4 +3490,11 @@
     </plurals>
     <string name="downloads_desktop_parallel_title">ఒకేసారి డౌన్‌లోడ్‌లు</string>
     <string name="downloads_desktop_choose_folder">డౌన్‌లోడ్ ఫోల్డర్‌ను ఎంచుకోండి</string>
+    <string name="calendar_title">క్యాలెండర్</string>
+    <string name="calendar_view_month">నెల</string>
+    <string name="calendar_view_agenda">షెడ్యూల్</string>
+    <string name="calendar_no_releases">ఈ కాలంలో విడుదల తేదీ ఉన్న ఎపిసోడ్‌లు లేవు.</string>
+    <string name="calendar_no_shows">షెడ్యూల్ చూడటానికి సిరీస్‌ను సేవ్ చేయండి లేదా చూడటం ప్రారంభించండి.</string>
+    <string name="calendar_load_error">కొన్ని విడుదల తేదీలను లోడ్ చేయలేకపోయాము.</string>
+    <string name="calendar_limited">ఇటీవల చూసిన మరియు సేవ్ చేసిన సిరీస్‌లలో గరిష్ఠంగా %1$d చూపబడుతున్నాయి.</string>
 </resources>

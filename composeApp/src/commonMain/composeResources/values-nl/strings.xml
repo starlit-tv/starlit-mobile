@@ -3525,4 +3525,11 @@
     </plurals>
     <string name="downloads_desktop_parallel_title">Gelijktijdige downloads</string>
     <string name="downloads_desktop_choose_folder">Kies een downloadmap</string>
+    <string name="calendar_title">Kalender</string>
+    <string name="calendar_view_month">Maand</string>
+    <string name="calendar_view_agenda">Agenda</string>
+    <string name="calendar_no_releases">Geen afleveringen met een releasedatum in deze periode.</string>
+    <string name="calendar_no_shows">Sla een serie op of begin met kijken om het uitzendschema te zien.</string>
+    <string name="calendar_load_error">Sommige releasedatums konden niet worden geladen.</string>
+    <string name="calendar_limited">Er worden maximaal %1$d recente en opgeslagen series getoond.</string>
 </resources>

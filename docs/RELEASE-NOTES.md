@@ -6,6 +6,11 @@
 - Preserve the existing Android package identity and signing certificate to support in-place upgrades.
 - Keep Full and Play Store distributions, account synchronization, profiles, downloads and existing translations.
 - Consolidate the existing iOS source and native build tooling in the mobile repository.
+- Improve Android ExoPlayer recovery when a server rejects a browser user agent, and restore immersive playback after player dialogs close.
+- Keep subtitles with unknown languages visible and show all languages when no preferred language is configured.
+- Preserve the original backdrop when opening manual playback from Continue Watching and avoid syncing invalid zero-duration completion progress.
+- Restore iOS system brightness when leaving the foreground player and handle download range errors without treating the error body as media.
+- Add a profile-aware episode release calendar and agenda in Library, using known release dates from existing metadata sources.
 
 ## Starlit 1.34.0
 

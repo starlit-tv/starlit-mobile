@@ -38,6 +38,8 @@ data class DetailRoute(
     val type: String,
     val id: String,
     override val title: String? = null,
+    val initialEpisodeSeason: Int? = null,
+    val initialEpisodeNumber: Int? = null,
 ) : AppRoute
 
 /** Read-only franchise view. Never exposes a direct playback URL or mutates history. */
@@ -91,6 +93,12 @@ data class MetaScreenSettingsRoute(override val title: String = "") : SettingsDe
 
 @Serializable
 data class ContinueWatchingSettingsRoute(override val title: String = "") : SettingsDestinationRoute
+
+@Serializable
+data class CalendarRoute(override val title: String = "") : AppRoute {
+    override val preferredTabName: String
+        get() = "Library"
+}
 
 @Serializable
 data class DownloadsRoute(override val title: String = "") : AppRoute {

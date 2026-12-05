@@ -3525,4 +3525,11 @@
     </plurals>
     <string name="downloads_desktop_parallel_title">Едновременни изтегляния</string>
     <string name="downloads_desktop_choose_folder">Изберете папка за изтегляния</string>
+    <string name="calendar_title">Календар</string>
+    <string name="calendar_view_month">Месец</string>
+    <string name="calendar_view_agenda">График</string>
+    <string name="calendar_no_releases">Няма епизоди с дата на излъчване през този период.</string>
+    <string name="calendar_no_shows">Запазете сериал или започнете да го гледате, за да видите графика му.</string>
+    <string name="calendar_load_error">Някои дати на излъчване не можаха да се заредят.</string>
+    <string name="calendar_limited">Показват се до %1$d скорошни и запазени сериала.</string>
 </resources>
