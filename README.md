@@ -31,7 +31,8 @@ in-app updater does not install iOS updates.
 ## Build from source
 
 Android: JDK 21, Android SDK platform 37.0 and build-tools 36.0.0. From the
-repository root, build either distribution individually:
+repository root, [prepare the pinned Starlit Engine AAR](docs/ANDROID.md#prepare-the-android-engine)
+before building either distribution individually:
 
     ./gradlew :androidApp:assembleFullDebug :composeApp:testAndroidHostTest -Pnuvio.android.distribution=full
     ./gradlew :androidApp:assemblePlaystoreDebug :composeApp:testAndroidHostTest -Pnuvio.android.distribution=playstore

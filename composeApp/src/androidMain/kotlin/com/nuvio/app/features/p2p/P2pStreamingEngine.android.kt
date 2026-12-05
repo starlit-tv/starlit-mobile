@@ -547,7 +547,7 @@ actual object P2pStreamingEngine {
             observeEngineEvents(created)
             Log.i(
                 TAG,
-                "Using Nuvio Engine ${NuvioEngine.version} (${NuvioEngine.protocolBackendVersion})"
+                "Using Starlit Engine ${NuvioEngine.version} (${NuvioEngine.protocolBackendVersion})"
             )
             diagnosticLog {
                 "engine create complete configuration=$configurationKey elapsedMs=${elapsedSince(startedAtMs)} " +

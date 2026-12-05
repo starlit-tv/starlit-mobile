@@ -556,6 +556,7 @@ kotlin {
                 implementation(libs.androidx.media3.extractor)
                 implementation(libs.mpv.android.lib)
                 implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("lib-*.aar"))))
+                implementation(rootProject.extra["starlitAndroidEngine"] as FileCollection)
                 if (androidDistribution == "full") {
                     implementation(files("libs/quickjs-kt-android-1.0.5-nuvio.aar"))
                     implementation(libs.ksoup)

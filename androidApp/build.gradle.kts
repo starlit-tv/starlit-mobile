@@ -89,6 +89,8 @@ android {
         }
         jniLibs {
             useLegacyPackaging = true
+            // The release AAR is already stripped and verified. Preserve its exact native bytes.
+            keepDebugSymbols += "**/libnuvio_engine.so"
             pickFirsts += listOf(
                 "lib/*/libc++_shared.so",
                 "lib/*/libavcodec.so",
@@ -173,7 +175,7 @@ dependencies {
     // The engine AAR is an implementation-only dependency of composeApp, so its
     // native smoke test needs a direct compile/runtime test dependency.
     androidTestImplementation(
-        fileTree(mapOf("dir" to "../composeApp/libs", "include" to listOf("lib-nuvio-engine-android-*.aar")))
+        rootProject.extra["starlitAndroidEngine"] as FileCollection
     )
     androidTestImplementation(libs.androidx.testExt.junit)
     androidTestImplementation(libs.androidx.activity.compose)
