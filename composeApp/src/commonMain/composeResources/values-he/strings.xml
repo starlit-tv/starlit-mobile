@@ -3502,4 +3502,11 @@
     </plurals>
     <string name="downloads_desktop_parallel_title">הורדות במקביל</string>
     <string name="downloads_desktop_choose_folder">בחירת תיקייה להורדות</string>
+    <string name="calendar_title">לוח שנה</string>
+    <string name="calendar_view_month">חודש</string>
+    <string name="calendar_view_agenda">סדר יום</string>
+    <string name="calendar_no_releases">אין פרקים עם תאריך יציאה בתקופה זו.</string>
+    <string name="calendar_no_shows">שמרו סדרה או התחילו לצפות בה כדי לראות את לוח השידורים שלה.</string>
+    <string name="calendar_load_error">לא ניתן היה לטעון חלק מתאריכי היציאה.</string>
+    <string name="calendar_limited">מוצגות עד %1$d סדרות אחרונות ושמורות.</string>
 </resources>

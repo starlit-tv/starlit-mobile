@@ -3538,4 +3538,11 @@
     </plurals>
     <string name="downloads_desktop_parallel_title">التنزيلات المتزامنة</string>
     <string name="downloads_desktop_choose_folder">اختر مجلد التنزيلات</string>
+    <string name="calendar_title">التقويم</string>
+    <string name="calendar_view_month">الشهر</string>
+    <string name="calendar_view_agenda">جدول المواعيد</string>
+    <string name="calendar_no_releases">لا توجد حلقات بتاريخ عرض في هذه الفترة.</string>
+    <string name="calendar_no_shows">احفظ مسلسلًا أو ابدأ مشاهدته لعرض مواعيد حلقاته.</string>
+    <string name="calendar_load_error">تعذّر تحميل بعض تواريخ العرض.</string>
+    <string name="calendar_limited">يُعرض ما يصل إلى %1$d من المسلسلات الحديثة والمحفوظة.</string>
 </resources>

@@ -3486,4 +3486,11 @@
     </plurals>
     <string name="downloads_desktop_parallel_title">Upakuaji kwa wakati mmoja</string>
     <string name="downloads_desktop_choose_folder">Chagua folda ya vipakuliwa</string>
+    <string name="calendar_title">Kalenda</string>
+    <string name="calendar_view_month">Mwezi</string>
+    <string name="calendar_view_agenda">Ratiba</string>
+    <string name="calendar_no_releases">Hakuna vipindi vyenye tarehe ya kutolewa katika kipindi hiki.</string>
+    <string name="calendar_no_shows">Hifadhi mfululizo au anza kuutazama ili kuona ratiba yake.</string>
+    <string name="calendar_load_error">Baadhi ya tarehe za kutolewa hazikuweza kupakiwa.</string>
+    <string name="calendar_limited">Inaonyesha hadi mifuatano %1$d ya hivi karibuni na iliyohifadhiwa.</string>
 </resources>

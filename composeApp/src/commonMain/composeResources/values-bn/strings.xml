@@ -3484,4 +3484,11 @@
     </plurals>
     <string name="downloads_desktop_parallel_title">একসঙ্গে ডাউনলোড</string>
     <string name="downloads_desktop_choose_folder">ডাউনলোডের ফোল্ডার বেছে নিন</string>
+    <string name="calendar_title">ক্যালেন্ডার</string>
+    <string name="calendar_view_month">মাস</string>
+    <string name="calendar_view_agenda">সূচি</string>
+    <string name="calendar_no_releases">এই সময়ে নির্ধারিত তারিখসহ কোনো পর্ব নেই।</string>
+    <string name="calendar_no_shows">সময়সূচি দেখতে একটি সিরিজ সংরক্ষণ করুন বা দেখা শুরু করুন।</string>
+    <string name="calendar_load_error">কিছু প্রকাশের তারিখ লোড করা যায়নি।</string>
+    <string name="calendar_limited">সাম্প্রতিক ও সংরক্ষিত সর্বোচ্চ %1$dটি সিরিজ দেখানো হচ্ছে।</string>
 </resources>

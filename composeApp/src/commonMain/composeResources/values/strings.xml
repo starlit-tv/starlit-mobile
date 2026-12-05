@@ -3271,4 +3271,11 @@
     <string name="player_track_this_simkl_rewatch">Log this movie as a Simkl rewatch</string>
     <string name="downloads_desktop_parallel_title">Simultaneous downloads</string>
     <string name="downloads_desktop_choose_folder">Choose download folder</string>
+    <string name="calendar_title">Calendar</string>
+    <string name="calendar_view_month">Month</string>
+    <string name="calendar_view_agenda">Agenda</string>
+    <string name="calendar_no_releases">No dated episodes in this period.</string>
+    <string name="calendar_no_shows">Save a series or start watching one to see its schedule.</string>
+    <string name="calendar_load_error">Some release dates could not be loaded.</string>
+    <string name="calendar_limited">Showing up to %1$d recent and saved series.</string>
 </resources>

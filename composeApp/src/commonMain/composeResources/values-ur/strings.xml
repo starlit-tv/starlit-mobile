@@ -3474,4 +3474,11 @@
     </plurals>
     <string name="downloads_desktop_parallel_title">بیک وقت ڈاؤن لوڈز</string>
     <string name="downloads_desktop_choose_folder">ڈاؤن لوڈز کا فولڈر منتخب کریں</string>
+    <string name="calendar_title">کیلنڈر</string>
+    <string name="calendar_view_month">مہینہ</string>
+    <string name="calendar_view_agenda">شیڈول</string>
+    <string name="calendar_no_releases">اس مدت میں تاریخِ اجرا والی کوئی قسط نہیں ہے۔</string>
+    <string name="calendar_no_shows">شیڈول دیکھنے کے لیے کوئی سیریز محفوظ کریں یا دیکھنا شروع کریں۔</string>
+    <string name="calendar_load_error">کچھ تاریخِ اجرا لوڈ نہیں ہو سکیں۔</string>
+    <string name="calendar_limited">حالیہ اور محفوظ شدہ زیادہ سے زیادہ %1$d سیریز دکھائی جا رہی ہیں۔</string>
 </resources>

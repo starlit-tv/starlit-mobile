@@ -3493,4 +3493,11 @@
     </plurals>
     <string name="downloads_desktop_parallel_title">Gleichzeitige Downloads</string>
     <string name="downloads_desktop_choose_folder">Downloadordner auswählen</string>
+    <string name="calendar_title">Kalender</string>
+    <string name="calendar_view_month">Monat</string>
+    <string name="calendar_view_agenda">Terminübersicht</string>
+    <string name="calendar_no_releases">In diesem Zeitraum gibt es keine Folgen mit bekanntem Datum.</string>
+    <string name="calendar_no_shows">Speichere eine Serie oder beginne sie anzusehen, um ihren Zeitplan zu sehen.</string>
+    <string name="calendar_load_error">Einige Veröffentlichungstermine konnten nicht geladen werden.</string>
+    <string name="calendar_limited">Bis zu %1$d zuletzt angesehene und gespeicherte Serien werden angezeigt.</string>
 </resources>

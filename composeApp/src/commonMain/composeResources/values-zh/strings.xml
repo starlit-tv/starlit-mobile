@@ -3508,4 +3508,11 @@
     </plurals>
     <string name="downloads_desktop_parallel_title">同时下载</string>
     <string name="downloads_desktop_choose_folder">选择下载文件夹</string>
+    <string name="calendar_title">日历</string>
+    <string name="calendar_view_month">月</string>
+    <string name="calendar_view_agenda">日程</string>
+    <string name="calendar_no_releases">此时段没有已确定发布日期的剧集。</string>
+    <string name="calendar_no_shows">收藏一部剧集或开始观看，即可查看其播出日程。</string>
+    <string name="calendar_load_error">部分发布日期无法加载。</string>
+    <string name="calendar_limited">最多显示 %1$d 部最近观看和已收藏的剧集。</string>
 </resources>

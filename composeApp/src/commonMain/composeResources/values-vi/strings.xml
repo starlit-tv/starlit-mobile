@@ -3522,4 +3522,11 @@
     </plurals>
     <string name="downloads_desktop_parallel_title">Tải xuống đồng thời</string>
     <string name="downloads_desktop_choose_folder">Chọn thư mục tải xuống</string>
+    <string name="calendar_title">Lịch</string>
+    <string name="calendar_view_month">Tháng</string>
+    <string name="calendar_view_agenda">Lịch trình</string>
+    <string name="calendar_no_releases">Không có tập nào có ngày phát hành trong khoảng thời gian này.</string>
+    <string name="calendar_no_shows">Lưu một bộ phim dài tập hoặc bắt đầu xem để biết lịch phát hành.</string>
+    <string name="calendar_load_error">Không thể tải một số ngày phát hành.</string>
+    <string name="calendar_limited">Hiển thị tối đa %1$d bộ phim dài tập gần đây và đã lưu.</string>
 </resources>

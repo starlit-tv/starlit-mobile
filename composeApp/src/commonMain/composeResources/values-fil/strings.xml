@@ -3530,4 +3530,11 @@ Nagbalik ang</string>
     </plurals>
     <string name="downloads_desktop_parallel_title">Sabay-sabay na pag-download</string>
     <string name="downloads_desktop_choose_folder">Piliin ang folder ng mga download</string>
+    <string name="calendar_title">Kalendaryo</string>
+    <string name="calendar_view_month">Buwan</string>
+    <string name="calendar_view_agenda">Iskedyul</string>
+    <string name="calendar_no_releases">Walang episode na may petsa ng paglabas sa panahong ito.</string>
+    <string name="calendar_no_shows">Mag-save ng serye o simulan itong panoorin para makita ang iskedyul nito.</string>
+    <string name="calendar_load_error">Hindi ma-load ang ilang petsa ng paglabas.</string>
+    <string name="calendar_limited">Hanggang %1$d kamakailan at na-save na serye ang ipinapakita.</string>
 </resources>

@@ -3513,4 +3513,11 @@
     </plurals>
     <string name="downloads_desktop_parallel_title">同時ダウンロード</string>
     <string name="downloads_desktop_choose_folder">ダウンロード先を選択</string>
+    <string name="calendar_title">カレンダー</string>
+    <string name="calendar_view_month">月</string>
+    <string name="calendar_view_agenda">予定一覧</string>
+    <string name="calendar_no_releases">この期間に配信日が確定したエピソードはありません。</string>
+    <string name="calendar_no_shows">シリーズを保存するか視聴を開始すると、配信予定を確認できます。</string>
+    <string name="calendar_load_error">一部の配信日を読み込めませんでした。</string>
+    <string name="calendar_limited">最近視聴したシリーズと保存済みシリーズを最大%1$d件表示しています。</string>
 </resources>

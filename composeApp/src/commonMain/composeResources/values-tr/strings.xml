@@ -3533,4 +3533,11 @@ Bu özelliği tamamen kendi sorumluluğunuzda kullanırsınız. P2P istediğiniz
     </plurals>
     <string name="downloads_desktop_parallel_title">Eşzamanlı indirmeler</string>
     <string name="downloads_desktop_choose_folder">İndirme klasörünü seçin</string>
+    <string name="calendar_title">Takvim</string>
+    <string name="calendar_view_month">Ay</string>
+    <string name="calendar_view_agenda">Program</string>
+    <string name="calendar_no_releases">Bu dönemde yayın tarihi belli olan bölüm yok.</string>
+    <string name="calendar_no_shows">Programını görmek için bir diziyi kaydet veya izlemeye başla.</string>
+    <string name="calendar_load_error">Bazı yayın tarihleri yüklenemedi.</string>
+    <string name="calendar_limited">En fazla %1$d yakın zamanda izlenen ve kaydedilen dizi gösteriliyor.</string>
 </resources>

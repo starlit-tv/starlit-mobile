@@ -3523,4 +3523,11 @@ Had permintaan</string>
     </plurals>
     <string name="downloads_desktop_parallel_title">Muat turun serentak</string>
     <string name="downloads_desktop_choose_folder">Pilih folder muat turun</string>
+    <string name="calendar_title">Kalendar</string>
+    <string name="calendar_view_month">Bulan</string>
+    <string name="calendar_view_agenda">Agenda</string>
+    <string name="calendar_no_releases">Tiada episod dengan tarikh keluaran dalam tempoh ini.</string>
+    <string name="calendar_no_shows">Simpan siri atau mula menontonnya untuk melihat jadualnya.</string>
+    <string name="calendar_load_error">Beberapa tarikh keluaran tidak dapat dimuatkan.</string>
+    <string name="calendar_limited">Memaparkan sehingga %1$d siri terkini dan disimpan.</string>
 </resources>

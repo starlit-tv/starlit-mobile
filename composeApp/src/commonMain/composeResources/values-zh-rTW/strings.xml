@@ -3508,4 +3508,11 @@
     </plurals>
     <string name="downloads_desktop_parallel_title">同時下載</string>
     <string name="downloads_desktop_choose_folder">選擇下載資料夾</string>
+    <string name="calendar_title">日曆</string>
+    <string name="calendar_view_month">月</string>
+    <string name="calendar_view_agenda">行程</string>
+    <string name="calendar_no_releases">此時段沒有已確定播出日期的集數。</string>
+    <string name="calendar_no_shows">收藏一部影集或開始觀看，即可查看播出行程。</string>
+    <string name="calendar_load_error">部分播出日期無法載入。</string>
+    <string name="calendar_limited">最多顯示 %1$d 部最近觀看及已收藏的影集。</string>
 </resources>

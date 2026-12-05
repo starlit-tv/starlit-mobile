@@ -3494,4 +3494,11 @@
     </plurals>
     <string name="downloads_desktop_parallel_title">Ταυτόχρονες λήψεις</string>
     <string name="downloads_desktop_choose_folder">Επιλέξτε φάκελο λήψεων</string>
+    <string name="calendar_title">Ημερολόγιο</string>
+    <string name="calendar_view_month">Μήνας</string>
+    <string name="calendar_view_agenda">Πρόγραμμα</string>
+    <string name="calendar_no_releases">Δεν υπάρχουν επεισόδια με ημερομηνία κυκλοφορίας σε αυτή την περίοδο.</string>
+    <string name="calendar_no_shows">Αποθήκευσε μια σειρά ή ξεκίνα να την παρακολουθείς για να δεις το πρόγραμμά της.</string>
+    <string name="calendar_load_error">Δεν ήταν δυνατή η φόρτωση ορισμένων ημερομηνιών κυκλοφορίας.</string>
+    <string name="calendar_limited">Εμφανίζονται έως %1$d πρόσφατες και αποθηκευμένες σειρές.</string>
 </resources>
