@@ -15,6 +15,14 @@ if [[ -f "$output/manifest.properties" ]]; then
     exit 0
 fi
 
+# Fail before the expensive native build if the upstream verifier cannot run.
+for tool in rg unzip; do
+    command -v "$tool" >/dev/null || {
+        echo "Missing required Android engine verification tool: $tool" >&2
+        exit 2
+    }
+done
+
 source="$root/build/starlit-engine-source-$revision"
 mkdir -p "$source" "$output"
 if [[ ! -d "$source/.git" ]]; then

@@ -12,6 +12,15 @@ runs:
       if: steps.engine-cache.outputs.cache-hit != 'true'
       with:
         packages: 'platform-tools platforms;android-36 ndk;29.0.14206865 cmake;4.1.2'
+    - name: Provision native package verification tools
+      if: steps.engine-cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        if ! command -v rg >/dev/null; then
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ripgrep
+        fi
+        command -v rg
     - name: Build and verify the pinned engine
       shell: bash
       run: bash scripts/prepare-starlit-android-engine.sh
