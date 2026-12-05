@@ -14,6 +14,11 @@ internal fun SkipInterval.internalSkipAction(
     if (isShortPlaceholderDuration(durationMs)) return null
     val normalizedType = type.trim().lowercase()
     if (normalizedType == "post-credits") return null
+    // Audio similarity is not evidence that the scene after the match can be skipped.
+    if (isMobileFingerprint()) {
+        return takeIf { hasValidSeekTimes() && durationMs > 0 && endTime * 1000 < durationMs }
+            ?.let { InternalSkipAction((endTime * 1000).toLong(), false) }
+    }
     val isMovieCredits = normalizedType == "movie-credits"
     // Episode providers may use Double.MAX_VALUE as an open-ended segment sentinel.
     if (isMovieCredits && !hasValidSeekTimes()) return null

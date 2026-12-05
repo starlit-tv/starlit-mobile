@@ -9,6 +9,7 @@ on:
       - '*.gradle.kts'
       - 'gradle.properties'
       - 'gradlew*'
+      - 'scripts/prepare-robolectric-sdk.sh'
       - '.github/workflows/android-check.yml'
       - '.github/workflows/android-release.yml'
       - '.github/workflows/android-build-sign.yml'
@@ -77,6 +78,12 @@ jobs:
           name: starlit-android-engine
           path: build/starlit-android-engine
       - run: python3 scripts/verify-starlit-android-engine.py
+      - name: Provision checksum-verified Robolectric Android 14 SDK
+        shell: bash
+        run: |
+          repository="$HOME/.m2/repository"
+          bash scripts/prepare-robolectric-sdk.sh "$repository"
+          echo "STARLIT_ROBOLECTRIC_MAVEN_LOCAL=$repository" >> "$GITHUB_ENV"
       - name: Build and test Android
         run: >-
           ./gradlew :androidApp:assemble${{ matrix.variant }}Debug
