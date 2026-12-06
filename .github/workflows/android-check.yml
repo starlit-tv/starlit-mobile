@@ -13,6 +13,9 @@ on:
       - '.github/workflows/android-check.yml'
       - '.github/workflows/android-release.yml'
       - '.github/workflows/android-build-sign.yml'
+      - '.github/actions/prepare-starlit-android-engine/**'
+      - 'scripts/prepare-starlit-android-engine.sh'
+      - 'scripts/verify-starlit-android-engine.py'
   push:
     branches: [Dev]
   workflow_dispatch:
@@ -25,7 +28,28 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v6
+      - uses: ./.github/actions/prepare-starlit-android-engine
+      - uses: actions/upload-artifact@v7
+        with:
+          name: starlit-android-engine
+          path: build/starlit-android-engine/*
+          if-no-files-found: error
+          retention-days: 7
+
   android:
+    needs: engine
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
@@ -34,8 +58,10 @@ jobs:
         include:
           - distribution: full
             variant: Full
+            instrumentation: ':androidApp:assembleFullDebugAndroidTest'
           - distribution: playstore
             variant: Playstore
+            instrumentation: ''
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-java@v5
@@ -47,6 +73,11 @@ jobs:
         uses: android-actions/setup-android@v4
         with:
           packages: 'platform-tools platforms;android-37.0 build-tools;36.0.0'
+      - uses: actions/download-artifact@v8
+        with:
+          name: starlit-android-engine
+          path: build/starlit-android-engine
+      - run: python3 scripts/verify-starlit-android-engine.py
       - name: Provision checksum-verified Robolectric Android 14 SDK
         shell: bash
         run: |
@@ -57,15 +88,19 @@ jobs:
         run: >-
           ./gradlew :androidApp:assemble${{ matrix.variant }}Debug
           :composeApp:testAndroidHostTest
+          ${{ matrix.instrumentation }}
           -Pnuvio.android.distribution=${{ matrix.distribution }}
           '-Dorg.gradle.jvmargs=-Xmx4096m -Dfile.encoding=UTF-8'
           '-Pkotlin.daemon.jvmargs=-Xmx3072m'
           --max-workers=2 --no-configuration-cache --no-daemon --console=plain
+      - name: Verify the packaged engine
+        run: python3 scripts/verify-starlit-android-engine.py --apk androidApp/build/outputs/apk/${{ matrix.distribution }}/debug/*.apk
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: starlit-android-${{ matrix.distribution }}-debug
           path: |
             androidApp/build/outputs/apk/${{ matrix.distribution }}/debug/*.apk
+            androidApp/build/outputs/apk/androidTest/${{ matrix.distribution }}/debug/*.apk
             composeApp/build/reports/tests/
           if-no-files-found: warn

@@ -1,0 +1,26 @@
+name: Prepare pinned Starlit Android Engine
+description: Build and verify the four-ABI engine library once per reviewed revision
+runs:
+  using: composite
+  steps:
+    - uses: actions/cache@v4
+      id: engine-cache
+      with:
+        path: build/starlit-android-engine
+        key: starlit-android-engine-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/starlit-android-engine.properties', 'scripts/prepare-starlit-android-engine.sh', 'scripts/verify-starlit-android-engine.py', '.github/actions/prepare-starlit-android-engine/action.yml') }}
+    - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+      if: steps.engine-cache.outputs.cache-hit != 'true'
+      with:
+        packages: 'platform-tools platforms;android-36 ndk;29.0.14206865 cmake;4.1.2'
+    - name: Provision native package verification tools
+      if: steps.engine-cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        if ! command -v rg >/dev/null; then
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ripgrep
+        fi
+        command -v rg
+    - name: Build and verify the pinned engine
+      shell: bash
+      run: bash scripts/prepare-starlit-android-engine.sh

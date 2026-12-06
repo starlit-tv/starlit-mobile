@@ -19,6 +19,7 @@ jobs:
       - run: node .github/security-check.mjs
       - run: node --test .github/release-policy.test.mjs .github/release-notes.test.mjs .github/tracking-provider-config.test.mjs
       - run: python3 -B -m unittest discover -s scripts -p 'test_publish_verified_android.py'
+      - run: python3 -B -m unittest discover -s scripts -p 'test_verify_starlit_android_engine.py'
       - run: python3 scripts/check_localizations.py
       - run: python3 scripts/check_ios_localizations.py
       - name: Verify mobile version alignment

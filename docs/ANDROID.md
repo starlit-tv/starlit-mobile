@@ -11,6 +11,36 @@ sdkmanager "platform-tools" "platforms;android-37.0" "build-tools;36.0.0"
 sdkmanager --licenses
 ```
 
+### Prepare the Android engine
+
+Both Android distributions use the same Starlit Engine 0.1.7 native library built
+from the exact revision in `gradle/starlit-android-engine.properties`. The app
+does not fall back to the old upstream AAR. The internal `com.nuvio.engine` API,
+JNI names and state/cache paths are retained for compatibility.
+
+On Linux or macOS with JDK 21, Python 3.11+, Git, Perl, make, ripgrep and the Android SDK, install the engine build tools:
+
+```sh
+sdkmanager "platforms;android-36" "ndk;29.0.14206865" "cmake;4.1.2"
+bash scripts/prepare-starlit-android-engine.sh
+```
+
+The script verifies the exact source revision, builds all four Android ABIs,
+runs the engine's unit tests and verifies its native binaries, ELF alignment
+and notices. It writes the AAR and revision/checksum manifest to
+`build/starlit-android-engine/`. CI builds this library once per pin and
+reuses it across both distributions; release builds also verify the native
+payload in every APK.
+
+On Windows, obtain both files from the `starlit-android-engine` artifact of
+a successful, trusted Android check run for the same pin (for example, with
+`gh run download RUN_ID -n starlit-android-engine -D build/starlit-android-engine`).
+Verify them using `python scripts/verify-starlit-android-engine.py`. Do not
+substitute an upstream AAR or mix revisions. Gradle rejects missing or
+mismatched engine artifacts.
+
+### Build the APK
+
 On Windows, build each distribution in a separate Gradle invocation:
 
 ```powershell
@@ -55,7 +85,10 @@ The Full updater checks https://github.com/starlit-tv/starlit-mobile/releases an
 | Playback/download foreground services | Enabled | Disabled |
 | APK updater | Fork releases | Disabled |
 
-The checked-in AARs in `composeApp/libs/` provide Android media codecs and the Nuvio engine. Desktop Git LFS runtimes are unnecessary for Android builds.
+The checked-in AARs in `composeApp/libs/` provide Android media codecs.
+The generated, verified Starlit Engine AAR provides the Android P2P runtime.
+Desktop Git LFS runtimes are unnecessary for Android builds. iOS continues
+to use its existing Apple engine dependency.
 
 ## Tests
 
