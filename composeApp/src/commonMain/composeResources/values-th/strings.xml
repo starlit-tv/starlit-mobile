@@ -3515,4 +3515,6 @@
     <string name="calendar_no_shows">บันทึกซีรีส์หรือเริ่มรับชมเพื่อดูกำหนดการ</string>
     <string name="calendar_load_error">ไม่สามารถโหลดวันเผยแพร่บางรายการได้</string>
     <string name="calendar_limited">แสดงซีรีส์ล่าสุดและที่บันทึกไว้สูงสุด %1$d เรื่อง</string>
+    <string name="p2p_metered_warning">เครือข่ายมือถือหรือคิดค่าบริการตามปริมาณ การเล่น P2P อาจใช้ข้อมูลหลาย GB ดำเนินการต่อไหม</string>
+    <string name="player_cast_mirror">เปิดการตั้งค่าการสะท้อนหน้าจอ</string>
 </resources>

@@ -3545,4 +3545,6 @@
     <string name="calendar_no_shows">احفظ مسلسلًا أو ابدأ مشاهدته لعرض مواعيد حلقاته.</string>
     <string name="calendar_load_error">تعذّر تحميل بعض تواريخ العرض.</string>
     <string name="calendar_limited">يُعرض ما يصل إلى %1$d من المسلسلات الحديثة والمحفوظة.</string>
+    <string name="p2p_metered_warning">اتصال جوال أو محدود. قد يستهلك تشغيل P2P عدة غيغابايت. هل تريد المتابعة؟</string>
+    <string name="player_cast_mirror">فتح إعدادات عرض الشاشة</string>
 </resources>

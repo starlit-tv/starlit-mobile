@@ -3493,4 +3493,6 @@
     <string name="calendar_no_shows">Hifadhi mfululizo au anza kuutazama ili kuona ratiba yake.</string>
     <string name="calendar_load_error">Baadhi ya tarehe za kutolewa hazikuweza kupakiwa.</string>
     <string name="calendar_limited">Inaonyesha hadi mifuatano %1$d ya hivi karibuni na iliyohifadhiwa.</string>
+    <string name="p2p_metered_warning">Muunganisho wa simu au wenye kikomo. Uchezaji wa P2P unaweza kutumia GB kadhaa. Uendelee?</string>
+    <string name="player_cast_mirror">Fungua mipangilio ya kuakisi skrini</string>
 </resources>

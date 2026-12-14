@@ -3503,4 +3503,6 @@
     <string name="calendar_no_shows">Ments egy sorozatot vagy kezdd el nézni, hogy lásd az ütemtervét.</string>
     <string name="calendar_load_error">Néhány megjelenési dátumot nem sikerült betölteni.</string>
     <string name="calendar_limited">Legfeljebb %1$d nemrég nézett és mentett sorozat jelenik meg.</string>
+    <string name="p2p_metered_warning">Mobil- vagy forgalmi díjas kapcsolat. A P2P-lejátszás több GB adatot használhat. Folytatja?</string>
+    <string name="player_cast_mirror">Képernyőtükrözés beállításainak megnyitása</string>
 </resources>

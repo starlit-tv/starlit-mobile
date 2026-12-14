@@ -11,6 +11,17 @@ import kotlin.test.assertTrue
 
 class P2pStreamingEngineAndroidTest {
     @Test
+    fun mobileTurboKeepsFastPeerDiscoveryWithUploadsDisabled() {
+        val config = buildNuvioEngineConfig(
+            File("state"), File("cache"), true, P2pTorrentProfile.TURBO,
+            P2pCacheSize.GB_5.bytes, metered = true,
+        )
+        assertEquals(NuvioUploadMode.Disabled, config.uploadMode)
+        assertEquals(NuvioTorrentProfile.Fast, config.torrentProfile)
+        assertEquals(1_000, config.warmTorrentTimeoutMilliseconds)
+    }
+
+    @Test
     fun appOwnedRoutesDisableAutomaticInactivityExpiry() {
         val stateDirectory = File("state")
         val cacheDirectory = File("cache")

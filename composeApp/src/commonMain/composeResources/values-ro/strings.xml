@@ -3512,4 +3512,6 @@
     <string name="calendar_no_shows">Salvează un serial sau începe să îl urmărești pentru a-i vedea programul.</string>
     <string name="calendar_load_error">Unele date de lansare nu au putut fi încărcate.</string>
     <string name="calendar_limited">Sunt afișate până la %1$d seriale recente și salvate.</string>
+    <string name="p2p_metered_warning">Conexiune mobilă sau tarifată. Redarea P2P poate consuma mai mulți GB. Continui?</string>
+    <string name="player_cast_mirror">Deschide setările de oglindire a ecranului</string>
 </resources>

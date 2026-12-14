@@ -10,6 +10,20 @@ class CastLoadConsentTest {
     private val source = "https://media.example.org/clip.mp4"
 
     @Test
+    fun timedOutLoadCannotCompleteARetry() {
+        val consent = CastLoadConsent(source)
+        consent.updateReceiver("tv")
+        consent.rightsConfirmed = true
+        val first = assertNotNull(consent.beginLoad("tv"))
+        consent.cancelLoad()
+        val second = assertNotNull(consent.beginLoad("tv"))
+        assertFalse(consent.isCurrentLoad(first, "tv"))
+        assertFalse(consent.isCurrentLoad(second, "other"))
+        assertTrue(consent.isCurrentLoad(second, "tv"))
+        assertTrue(consent.completeLoad(second, "tv"))
+    }
+
+    @Test
     fun discoveryAndConnectionNeverAuthorizeLoading() {
         val consent = CastLoadConsent(source)
         assertNull(consent.beginLoad(null))

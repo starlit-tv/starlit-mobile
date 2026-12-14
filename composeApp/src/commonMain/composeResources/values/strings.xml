@@ -3278,4 +3278,6 @@
     <string name="calendar_no_shows">Save a series or start watching one to see its schedule.</string>
     <string name="calendar_load_error">Some release dates could not be loaded.</string>
     <string name="calendar_limited">Showing up to %1$d recent and saved series.</string>
+    <string name="p2p_metered_warning">Mobile or metered connection. P2P playback can use several GB. Continue?</string>
+    <string name="player_cast_mirror">Open screen mirroring settings</string>
 </resources>

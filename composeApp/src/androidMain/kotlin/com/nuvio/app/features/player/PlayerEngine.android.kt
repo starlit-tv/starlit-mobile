@@ -17,6 +17,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import com.nuvio.app.features.p2p.P2pStreamingEngine
+import com.nuvio.app.features.p2p.P2pStreamingState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -409,7 +411,11 @@ private fun ExoPlayerSurface(
         // A torrent on loopback is still served by remote peers. The 1s/2s Media3
         // defaults can cause a high-bitrate file to repeatedly start and stall.
         // Give these sources more headroom without delaying normal direct/local files.
-        val bufferPolicy = androidPlaybackBufferPolicy(isLoopbackPlaybackSource(sourceUrl))
+        val stream = P2pStreamingEngine.state.value as? P2pStreamingState.Streaming
+        val bufferPolicy = androidPlaybackBufferPolicy(
+            isLoopbackSource = isLoopbackPlaybackSource(sourceUrl),
+            quickStart = stream != null && stream.localUrl == sourceUrl && stream.quickStart,
+        )
         val loadControl = DefaultLoadControl.Builder()
             .setBackBuffer(10_000, true)
             .setBufferDurationsMs(
@@ -2109,8 +2115,8 @@ internal fun PlayerView.applySubtitleStyle(
 ) {
     subtitleView?.apply {
         val baseBottomPaddingFraction = SubtitleView.DEFAULT_BOTTOM_PADDING_FRACTION * 2f / 3f
-        val offsetFraction = (style.bottomOffset / 1000f).coerceIn(0f, 0.2f)
-        val bottomPaddingFraction = (baseBottomPaddingFraction + offsetFraction).coerceIn(0f, 0.4f)
+        val offsetFraction = (style.bottomOffset / 1000f).coerceIn(0f, 0.8f)
+        val bottomPaddingFraction = (baseBottomPaddingFraction + offsetFraction).coerceIn(0f, 0.86f)
 
         // In cue mode, the ASS parser supplies embedded spans for authored
         // fonts, colors and positioning. Discarding them defeats libass.

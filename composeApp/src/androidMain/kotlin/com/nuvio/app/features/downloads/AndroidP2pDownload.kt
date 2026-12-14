@@ -1,6 +1,8 @@
 package com.nuvio.app.features.downloads
 
 import android.content.Context
+import com.nuvio.app.features.p2p.P2pSettingsStorage
+import com.nuvio.app.features.player.isCostlyP2pNetwork
 import com.nuvio.app.features.p2p.P2pSettingsRepository
 import com.nuvio.app.features.p2p.buildNuvioEngineConfig
 import com.nuvio.app.features.p2p.buildP2pMagnetUri
@@ -50,11 +52,13 @@ internal object AndroidP2pDownload {
             val engineCache = File(context.cacheDir, "nuvio-engine/offline-download-cache")
             check((engineState.isDirectory || engineState.mkdirs()) &&
                 (engineCache.isDirectory || engineCache.mkdirs())) { "Cannot initialize the offline torrent engine" }
+            val metered = context.isCostlyP2pNetwork()
             val engine = NuvioEngine.create(buildNuvioEngineConfig(
                 stateDirectory = engineState,
                 cacheDirectory = engineCache,
+                metered = metered,
                 uploadEnabled = settings.enableUpload,
-                torrentProfile = settings.torrentProfile,
+                torrentProfile = if (metered) P2pSettingsStorage.mobileProfile() else settings.torrentProfile,
                 diskCacheCapacityBytes = settings.cacheSize.bytes,
             ))
             var routeId: String? = null

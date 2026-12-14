@@ -3555,4 +3555,6 @@
     <string name="calendar_no_shows">Uložte si seriál alebo ho začnite sledovať, aby ste videli jeho plán.</string>
     <string name="calendar_load_error">Niektoré dátumy vydania sa nepodarilo načítať.</string>
     <string name="calendar_limited">Zobrazuje sa až %1$d nedávnych a uložených seriálov.</string>
+    <string name="p2p_metered_warning">Mobilné alebo merané pripojenie. Prehrávanie P2P môže spotrebovať niekoľko GB. Pokračovať?</string>
+    <string name="player_cast_mirror">Otvoriť nastavenia zrkadlenia obrazovky</string>
 </resources>

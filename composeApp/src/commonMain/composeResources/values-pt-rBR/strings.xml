@@ -3511,4 +3511,6 @@
     <string name="calendar_no_shows">Salve uma série ou comece a assisti-la para ver o calendário.</string>
     <string name="calendar_load_error">Não foi possível carregar algumas datas de estreia.</string>
     <string name="calendar_limited">Exibindo até %1$d séries recentes e salvas.</string>
+    <string name="p2p_metered_warning">Conexão móvel ou limitada. A reprodução P2P pode consumir vários GB. Continuar?</string>
+    <string name="player_cast_mirror">Abrir configurações de espelhamento de tela</string>
 </resources>

@@ -18,6 +18,7 @@ enum class P2pTorrentProfile {
     SOFT,
     BALANCED,
     FAST,
+    TURBO,
 }
 
 enum class P2pCacheSize(val bytes: Long) {
@@ -223,6 +224,7 @@ sealed class P2pStreamingState {
         val downloadedBytes: Long = 0L,
         val verifiedBytes: Long = 0L,
         val deliveredBytes: Long = 0L,
+        val quickStart: Boolean = false,
         val request: P2pStreamRequest? = null,
     ) : P2pStreamingState()
 
@@ -234,7 +236,7 @@ class P2pStreamingException(message: String) : Exception(message)
 expect object P2pStreamingEngine {
     val state: StateFlow<P2pStreamingState>
     val cacheState: StateFlow<P2pCacheUiState>
-    suspend fun startStream(request: P2pStreamRequest): String
+    suspend fun startStream(request: P2pStreamRequest, metered: Boolean = false): String
     suspend fun clearCache(): P2pCacheClearResult
     fun stopStream()
     fun shutdown()

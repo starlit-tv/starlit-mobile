@@ -3530,4 +3530,6 @@ Had permintaan</string>
     <string name="calendar_no_shows">Simpan siri atau mula menontonnya untuk melihat jadualnya.</string>
     <string name="calendar_load_error">Beberapa tarikh keluaran tidak dapat dimuatkan.</string>
     <string name="calendar_limited">Memaparkan sehingga %1$d siri terkini dan disimpan.</string>
+    <string name="p2p_metered_warning">Sambungan mudah alih atau bermeter. Main balik P2P boleh menggunakan beberapa GB. Teruskan?</string>
+    <string name="player_cast_mirror">Buka tetapan pencerminan skrin</string>
 </resources>

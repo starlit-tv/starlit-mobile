@@ -224,7 +224,20 @@ internal fun PlayerScreenRuntime.BindPlayerRuntimeEffects() {
     }
 
     val p2pRequest = currentP2pStreamRequest()
+    val metered = p2pRequest != null && p2pSettingsUiState.p2pEnabled &&
+        P2pSettingsRepository.isVisible && rememberCostlyP2pNetwork()
+    var approved by remember(p2pRequest, metered) { mutableStateOf(false) }
+    if (metered && !approved) {
+        MeteredPlaybackPrompt(onCancel = { requestBack() }, onContinue = { approved = true })
+    }
+    val usageStep = if (metered && approved) {
+        (p2pStreamingState as? P2pStreamingState.Streaming)?.downloadedBytes?.div(500_000_000L) ?: 0L
+    } else 0L
+    LaunchedEffect(usageStep) {
+        if (usageStep > 0) NuvioToastController.show("P2P ↓ ${usageStep * 500} MB")
+    }
     LaunchedEffect(
+        metered, approved,
         p2pRequestGeneration,
         p2pRequest,
         p2pSettingsUiState.p2pEnabled,
@@ -241,7 +254,15 @@ internal fun PlayerScreenRuntime.BindPlayerRuntimeEffects() {
             return@LaunchedEffect
         }
 
+        if (p2pResolvedSourceUrl != null && playbackSnapshot.positionMs > 0L) {
+            activeInitialPositionMs = playbackSnapshot.positionMs
+        }
         p2pResolvedSourceUrl = null
+        if (metered && !approved) {
+            // Stopping the route alone would leave the native swarm warm.
+            P2pStreamingEngine.shutdown()
+            return@LaunchedEffect
+        }
         errorMessage = null
         playerController = null
         playerControllerSourceUrl = null
@@ -249,7 +270,7 @@ internal fun PlayerScreenRuntime.BindPlayerRuntimeEffects() {
         initialLoadCompleted = false
 
         try {
-            val localUrl = P2pStreamingEngine.startStream(p2pRequest)
+            val localUrl = P2pStreamingEngine.startStream(p2pRequest, metered)
             if (currentP2pStreamRequest() == p2pRequest) {
                 activeSourceAudioUrl = null
                 activeSourceHeaders = emptyMap()
@@ -1073,3 +1094,9 @@ private fun findCredentialRefreshCandidate(
 
 private const val CREDENTIAL_REFRESH_POLL_COUNT = 30
 private const val CREDENTIAL_REFRESH_POLL_INTERVAL_MS = 500L
+
+@Composable
+internal expect fun rememberCostlyP2pNetwork(): Boolean
+
+@Composable
+internal expect fun MeteredPlaybackPrompt(onCancel: () -> Unit, onContinue: () -> Unit)

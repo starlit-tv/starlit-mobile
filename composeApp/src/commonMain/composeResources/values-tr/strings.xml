@@ -3540,4 +3540,6 @@ Bu özelliği tamamen kendi sorumluluğunuzda kullanırsınız. P2P istediğiniz
     <string name="calendar_no_shows">Programını görmek için bir diziyi kaydet veya izlemeye başla.</string>
     <string name="calendar_load_error">Bazı yayın tarihleri yüklenemedi.</string>
     <string name="calendar_limited">En fazla %1$d yakın zamanda izlenen ve kaydedilen dizi gösteriliyor.</string>
+    <string name="p2p_metered_warning">Mobil veya tarifeli bağlantı. P2P oynatma birkaç GB veri kullanabilir. Devam edilsin mi?</string>
+    <string name="player_cast_mirror">Ekran yansıtma ayarlarını aç</string>
 </resources>

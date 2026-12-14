@@ -3519,4 +3519,6 @@
     <string name="calendar_no_shows">Salva una serie o inizia a guardarla per vedere il suo calendario.</string>
     <string name="calendar_load_error">Non è stato possibile caricare alcune date di uscita.</string>
     <string name="calendar_limited">Vengono mostrate fino a %1$d serie recenti e salvate.</string>
+    <string name="p2p_metered_warning">Connessione mobile o a consumo. La riproduzione P2P può consumare diversi GB. Continuare?</string>
+    <string name="player_cast_mirror">Apri le impostazioni di duplicazione schermo</string>
 </resources>

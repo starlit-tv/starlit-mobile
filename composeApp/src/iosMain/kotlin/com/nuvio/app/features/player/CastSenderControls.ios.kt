@@ -9,4 +9,6 @@ internal actual fun CastSenderControls(
     sourceUrl: String,
     resumePositionMs: Long,
     onCastStarted: () -> Unit,
+    onControllerVisible: (Boolean) -> Unit,
+    onDisconnect: (Long) -> Unit,
 ) = Unit

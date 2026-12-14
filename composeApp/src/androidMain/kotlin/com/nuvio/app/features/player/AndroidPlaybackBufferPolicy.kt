@@ -16,9 +16,12 @@ internal data class AndroidPlaybackBufferPolicy(
  * These thresholds change only when playback starts or recovers from an underrun.
  */
 @androidx.annotation.OptIn(UnstableApi::class)
-internal fun androidPlaybackBufferPolicy(isLoopbackSource: Boolean): AndroidPlaybackBufferPolicy =
+internal fun androidPlaybackBufferPolicy(
+    isLoopbackSource: Boolean,
+    quickStart: Boolean = false,
+): AndroidPlaybackBufferPolicy =
     if (isLoopbackSource) {
-        AndroidPlaybackBufferPolicy(startMs = 8_000, afterRebufferMs = 12_000)
+        AndroidPlaybackBufferPolicy(startMs = if (quickStart) 2_000 else 8_000, afterRebufferMs = 12_000)
     } else {
         AndroidPlaybackBufferPolicy(
             startMs = DefaultLoadControl.DEFAULT_BUFFER_FOR_PLAYBACK_MS,

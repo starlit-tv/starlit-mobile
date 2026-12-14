@@ -73,6 +73,7 @@ import com.nuvio.app.features.player.SubtitleLanguageOption
 import com.nuvio.app.features.player.formatPlaybackSpeedLabel
 import com.nuvio.app.features.player.languageLabelForCode
 import com.nuvio.app.features.player.subtitleFontSizeRangeSp
+import com.nuvio.app.features.player.subtitleOffsetRange
 import com.nuvio.app.features.player.toStorageHexString
 import com.nuvio.app.features.p2p.P2pConsentDialog
 import com.nuvio.app.features.p2p.P2pCacheClearResult
@@ -154,10 +155,11 @@ private fun formatStep(value: Float): String {
 }
 
 @Composable
-private fun p2pProfileLabel(profile: P2pTorrentProfile): String = when (profile) {
+internal fun p2pProfileLabel(profile: P2pTorrentProfile): String = when (profile) {
     P2pTorrentProfile.SOFT -> stringResource(Res.string.settings_p2p_profile_soft)
     P2pTorrentProfile.BALANCED -> stringResource(Res.string.settings_p2p_profile_balanced)
     P2pTorrentProfile.FAST -> stringResource(Res.string.settings_p2p_profile_fast)
+    P2pTorrentProfile.TURBO -> "⚡ " + stringResource(Res.string.settings_playback_addon_subtitle_startup_fast)
 }
 
 @Composable
@@ -651,7 +653,7 @@ private fun PlaybackSettingsSection(
                     value = subtitleStyle.fontSizeSp,
                     valueText = stringResource(Res.string.compose_player_font_size_value, subtitleStyle.fontSizeSp),
                     valueRange = subtitleFontSizeRangeSp,
-                    step = 2,
+                    step = 1,
                     isTablet = isTablet,
                     enabled = subtitleRenderingEnabled,
                     onValueChange = { value ->
@@ -663,7 +665,7 @@ private fun PlaybackSettingsSection(
                     title = stringResource(Res.string.settings_playback_subtitle_vertical_offset),
                     value = subtitleStyle.bottomOffset,
                     valueText = subtitleStyle.bottomOffset.toString(),
-                    valueRange = 0..200,
+                    valueRange = subtitleOffsetRange,
                     step = 5,
                     isTablet = isTablet,
                     enabled = subtitleRenderingEnabled,
@@ -1549,7 +1551,7 @@ private fun PlaybackSettingsSection(
     if (showP2pProfileDialog && !isDesktop) {
         IosEnumSelectionDialog(
             title = stringResource(Res.string.settings_p2p_profile_title),
-            options = P2pTorrentProfile.entries,
+            options = P2pTorrentProfile.entries.filter { !isIos || it != P2pTorrentProfile.TURBO },
             selected = p2pSettings.torrentProfile,
             label = { p2pProfileLabel(it) },
             description = { profile ->
@@ -1558,6 +1560,9 @@ private fun PlaybackSettingsSection(
                         stringResource(Res.string.settings_p2p_profile_soft_description)
                     P2pTorrentProfile.BALANCED ->
                         stringResource(Res.string.settings_p2p_profile_balanced_description)
+                    P2pTorrentProfile.TURBO ->
+                        stringResource(Res.string.settings_p2p_profile_fast_description) + " · " +
+                            stringResource(Res.string.player_diagnostics_buffering) + " 2 s"
                     P2pTorrentProfile.FAST ->
                         stringResource(Res.string.settings_p2p_profile_fast_description)
                 }

@@ -3537,4 +3537,6 @@ Nagbalik ang</string>
     <string name="calendar_no_shows">Mag-save ng serye o simulan itong panoorin para makita ang iskedyul nito.</string>
     <string name="calendar_load_error">Hindi ma-load ang ilang petsa ng paglabas.</string>
     <string name="calendar_limited">Hanggang %1$d kamakailan at na-save na serye ang ipinapakita.</string>
+    <string name="p2p_metered_warning">Mobile o metered ang koneksyon. Maaaring gumamit ng ilang GB ang P2P. Magpatuloy?</string>
+    <string name="player_cast_mirror">Buksan ang mga setting ng screen mirroring</string>
 </resources>

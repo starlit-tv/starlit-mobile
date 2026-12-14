@@ -29,6 +29,14 @@ internal class CastLoadConsent(private val sourceUrl: String) {
         return ++generation
     }
 
+    fun isCurrentLoad(request: Int, id: String?): Boolean =
+        active && loading && request == generation && rightsConfirmed && id != null && id == receiverId
+
+    fun cancelLoad() {
+        loading = false
+        generation++
+    }
+
     /** A stale success must never pause a different source or close a new panel. */
     fun completeLoad(request: Int, currentReceiverId: String?): Boolean {
         if (!active || !loading || request != generation) return false

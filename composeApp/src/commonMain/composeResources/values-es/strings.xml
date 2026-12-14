@@ -3513,4 +3513,6 @@ Utilizas esta función bajo tu propia responsabilidad. P2P se puede desactivar e
     <string name="calendar_no_shows">Guarda una serie o empieza a verla para consultar su calendario.</string>
     <string name="calendar_load_error">No se pudieron cargar algunas fechas de estreno.</string>
     <string name="calendar_limited">Se muestran hasta %1$d series recientes y guardadas.</string>
+    <string name="p2p_metered_warning">Conexión móvil o de uso medido. La reproducción P2P puede consumir varios GB. ¿Continuar?</string>
+    <string name="player_cast_mirror">Abrir ajustes de duplicación de pantalla</string>
 </resources>

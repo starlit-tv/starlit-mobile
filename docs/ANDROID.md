@@ -2,6 +2,22 @@
 
 The Android app uses the shared mobile UI and Android playback/download implementations. Desktop-only features and the mpv desktop bridge are separate. Android requires Android 7.0 (API 24) or later. The current target is API 36 and compilation uses API 37.0.
 
+## P2P playback and mobile data
+
+The full build asks before starting a torrent on cellular or metered connections, including a switch from Wi-Fi. Pick a profile at the prompt. The phone remembers that choice separately from the standard playback profile and still asks before using metered data again. Cancel exits playback.
+
+Soft starts with fewer peer connections. Balanced and Fast allow more peers. The lightning option uses the Fast peer budget and lets Media3 begin playback with two seconds buffered instead of eight. This can cause more stalls on variable connections. The recovery buffer still applies after a stall.
+
+Metered playback disables payload uploads and shows a notice every 500 MB of reported torrent downloads. These notices are estimates for the current stream. They exclude protocol overhead and other apps. They do not cap usage. A high bitrate or a long session can still consume several GB.
+
+## Casting and captions
+
+Select a receiver and start casting a compatible public HTTPS source. Keep the phone on the same network as the receiver. Local playback continues until the receiver confirms playback of this source. The dialog then becomes a remote with playback controls, volume, mute and seeking for media with a known duration. Reopen Cast to return to the remote. Stop casting to return to the phone at the receiver position.
+
+The receiver can only load a source it can reach and decode. Use screen mirroring for local files, P2P or private sources that need credentials. Mirroring availability depends on the device. Direct Cast offers the audio and caption tracks reported by the receiver and a 50–200% caption scale for active text tracks. Google's default receiver controls caption placement.
+
+For local playback and screen mirroring, adjust subtitle size and vertical offset in the player or playback settings. Authored subtitle styles and image subtitles can limit the effect of these controls.
+
 ## Build and install
 
 Use JDK 21 and Android SDK command-line tools (or Android Studio). Point `JAVA_HOME` at JDK 21 and `ANDROID_HOME` at your SDK. With `sdkmanager` on PATH, install:

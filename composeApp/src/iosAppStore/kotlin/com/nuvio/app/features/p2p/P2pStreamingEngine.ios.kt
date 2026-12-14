@@ -10,7 +10,7 @@ actual object P2pStreamingEngine {
     private val _cacheState = MutableStateFlow(P2pCacheUiState())
     actual val cacheState: StateFlow<P2pCacheUiState> = _cacheState.asStateFlow()
 
-    actual suspend fun startStream(request: P2pStreamRequest): String {
+    actual suspend fun startStream(request: P2pStreamRequest, metered: Boolean): String {
         val message = "P2P streaming is not available on this platform"
         _state.value = P2pStreamingState.Error(message)
         throw P2pStreamingException(message)

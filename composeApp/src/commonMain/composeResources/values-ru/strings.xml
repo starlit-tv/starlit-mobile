@@ -3558,4 +3558,6 @@
     <string name="calendar_no_shows">Сохраните сериал или начните смотреть его, чтобы увидеть расписание.</string>
     <string name="calendar_load_error">Не удалось загрузить некоторые даты выхода.</string>
     <string name="calendar_limited">Показано до %1$d недавних и сохранённых сериалов.</string>
+    <string name="p2p_metered_warning">Мобильное или лимитное подключение. Воспроизведение P2P может потратить несколько ГБ. Продолжить?</string>
+    <string name="player_cast_mirror">Открыть настройки трансляции экрана</string>
 </resources>

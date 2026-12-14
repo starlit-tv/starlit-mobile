@@ -3532,4 +3532,6 @@
     <string name="calendar_no_shows">Запазете сериал или започнете да го гледате, за да видите графика му.</string>
     <string name="calendar_load_error">Някои дати на излъчване не можаха да се заредят.</string>
     <string name="calendar_limited">Показват се до %1$d скорошни и запазени сериала.</string>
+    <string name="p2p_metered_warning">Мобилна или тарифирана връзка. P2P може да използва няколко GB. Продължаване?</string>
+    <string name="player_cast_mirror">Настройки за дублиране на екрана</string>
 </resources>
