@@ -3555,4 +3555,6 @@
     <string name="calendar_no_shows">Збережіть серіал або почніть його дивитися, щоб побачити розклад.</string>
     <string name="calendar_load_error">Не вдалося завантажити деякі дати виходу.</string>
     <string name="calendar_limited">Показано до %1$d нещодавніх і збережених серіалів.</string>
+    <string name="p2p_metered_warning">Мобільне або лімітоване з’єднання. Відтворення P2P може використати кілька ГБ. Продовжити?</string>
+    <string name="player_cast_mirror">Відкрити налаштування дублювання екрана</string>
 </resources>

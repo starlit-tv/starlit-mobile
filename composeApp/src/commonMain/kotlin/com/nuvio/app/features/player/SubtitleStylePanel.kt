@@ -142,10 +142,10 @@ fun SubtitleStylePanel(
                     NuvioStepper(
                         value = stringResource(Res.string.compose_player_font_size_value, style.fontSizeSp),
                         onDecrease = {
-                            onStyleChanged(style.copy(fontSizeSp = (style.fontSizeSp - 2).coerceAtLeast(subtitleFontSizeRangeSp.first)))
+                            onStyleChanged(style.copy(fontSizeSp = (style.fontSizeSp - 1).coerceAtLeast(subtitleFontSizeRangeSp.first)))
                         },
                         onIncrease = {
-                            onStyleChanged(style.copy(fontSizeSp = (style.fontSizeSp + 2).coerceAtMost(subtitleFontSizeRangeSp.last)))
+                            onStyleChanged(style.copy(fontSizeSp = (style.fontSizeSp + 1).coerceAtMost(subtitleFontSizeRangeSp.last)))
                         },
                         decreaseLabel = stringResource(Res.string.cd_decrease_value, fontSizeLabel),
                         increaseLabel = stringResource(Res.string.cd_increase_value, fontSizeLabel),
@@ -154,6 +154,16 @@ fun SubtitleStylePanel(
                         valueMinWidth = 52.dp,
                     )
                 }
+                NuvioSlider(
+                    value = (style.fontSizeSp - subtitleFontSizeRangeSp.first).toFloat() /
+                        (subtitleFontSizeRangeSp.last - subtitleFontSizeRangeSp.first),
+                    onValueChange = { fraction ->
+                        val size = subtitleFontSizeRangeSp.first +
+                            (fraction * (subtitleFontSizeRangeSp.last - subtitleFontSizeRangeSp.first)).roundToInt()
+                        onStyleChanged(style.copy(fontSizeSp = size))
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                )
                 PanelDivider()
                 val opacity = (style.textColor.alpha * 100f).roundToInt().coerceIn(0, 100)
                 PanelRow(title = stringResource(Res.string.compose_player_text_opacity), titleWeight = false) {
@@ -207,14 +217,22 @@ fun SubtitleStylePanel(
                     NuvioStepper(
                         value = style.bottomOffset.toString(),
                         onDecrease = { onStyleChanged(style.copy(bottomOffset = (style.bottomOffset - 5).coerceAtLeast(0))) },
-                        onIncrease = { onStyleChanged(style.copy(bottomOffset = (style.bottomOffset + 5).coerceAtMost(200))) },
+                        onIncrease = { onStyleChanged(style.copy(bottomOffset = (style.bottomOffset + 5).coerceAtMost(subtitleOffsetRange.last))) },
                         decreaseLabel = stringResource(Res.string.cd_decrease_value, offsetLabel),
                         increaseLabel = stringResource(Res.string.cd_increase_value, offsetLabel),
                         decreaseEnabled = style.bottomOffset > 0,
-                        increaseEnabled = style.bottomOffset < 200,
+                        increaseEnabled = style.bottomOffset < subtitleOffsetRange.last,
                         valueMinWidth = 52.dp,
                     )
                 }
+                NuvioSlider(
+                    value = style.bottomOffset.toFloat() / subtitleOffsetRange.last,
+                    onValueChange = { fraction ->
+                        val offset = (fraction * subtitleOffsetRange.last / 5).roundToInt() * 5
+                        onStyleChanged(style.copy(bottomOffset = offset))
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                )
             }
         }
 

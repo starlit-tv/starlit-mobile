@@ -3507,4 +3507,6 @@
     <string name="calendar_no_shows">Guarda uma série ou começa a vê-la para consultares o calendário.</string>
     <string name="calendar_load_error">Não foi possível carregar algumas datas de estreia.</string>
     <string name="calendar_limited">A mostrar até %1$d séries recentes e guardadas.</string>
+    <string name="p2p_metered_warning">Ligação móvel ou de tráfego limitado. A reprodução P2P pode consumir vários GB. Continuar?</string>
+    <string name="player_cast_mirror">Abrir definições de espelhamento do ecrã</string>
 </resources>

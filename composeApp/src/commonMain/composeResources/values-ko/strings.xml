@@ -3488,4 +3488,6 @@
     <string name="calendar_no_shows">시리즈를 저장하거나 시청을 시작하면 공개 일정을 볼 수 있습니다.</string>
     <string name="calendar_load_error">일부 공개 날짜를 불러오지 못했습니다.</string>
     <string name="calendar_limited">최근 시청한 시리즈와 저장한 시리즈를 최대 %1$d개 표시합니다.</string>
+    <string name="p2p_metered_warning">모바일 또는 종량제 연결입니다. P2P 재생에 몇 GB의 데이터가 사용될 수 있습니다. 계속할까요?</string>
+    <string name="player_cast_mirror">화면 미러링 설정 열기</string>
 </resources>

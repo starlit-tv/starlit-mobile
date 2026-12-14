@@ -3501,4 +3501,6 @@
     <string name="calendar_no_shows">Spara en serie eller börja titta på den för att se dess schema.</string>
     <string name="calendar_load_error">Vissa utgivningsdatum kunde inte läsas in.</string>
     <string name="calendar_limited">Visar upp till %1$d senaste och sparade serier.</string>
+    <string name="p2p_metered_warning">Mobil eller förbrukningsbaserad anslutning. P2P-uppspelning kan använda flera GB. Fortsätta?</string>
+    <string name="player_cast_mirror">Öppna inställningar för skärmdubblering</string>
 </resources>

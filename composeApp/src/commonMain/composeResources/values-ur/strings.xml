@@ -3481,4 +3481,6 @@
     <string name="calendar_no_shows">شیڈول دیکھنے کے لیے کوئی سیریز محفوظ کریں یا دیکھنا شروع کریں۔</string>
     <string name="calendar_load_error">کچھ تاریخِ اجرا لوڈ نہیں ہو سکیں۔</string>
     <string name="calendar_limited">حالیہ اور محفوظ شدہ زیادہ سے زیادہ %1$d سیریز دکھائی جا رہی ہیں۔</string>
+    <string name="p2p_metered_warning">موبائل یا محدود کنکشن۔ P2P چلانے سے کئی جی بی ڈیٹا استعمال ہو سکتا ہے۔ جاری رکھیں؟</string>
+    <string name="player_cast_mirror">اسکرین مررنگ کی ترتیبات کھولیں</string>
 </resources>

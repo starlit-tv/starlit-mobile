@@ -3493,4 +3493,6 @@
     <string name="calendar_no_shows">Tallenna sarja tai aloita sen katselu nähdäksesi sen aikataulun.</string>
     <string name="calendar_load_error">Joitakin julkaisupäiviä ei voitu ladata.</string>
     <string name="calendar_limited">Näytetään enintään %1$d viimeksi katsottua ja tallennettua sarjaa.</string>
+    <string name="p2p_metered_warning">Mobiiliyhteys tai käytön mukaan laskutettava yhteys. P2P-toisto voi kuluttaa useita gigatavuja. Jatketaanko?</string>
+    <string name="player_cast_mirror">Avaa näytön peilauksen asetukset</string>
 </resources>

@@ -945,8 +945,9 @@ private fun PlayerScreenRuntime.RenderPlayerControls(displayedPositionMs: Long, 
             ),
             sourceUrl = activeSourceUrl,
             resumePositionMs = playbackSnapshot.positionMs,
-            onCastStarted = {
-                if (playbackSnapshot.isPlaying) togglePlayback()
+            onCastStarted = { playerController?.pause() },
+            onDisconnect = { position ->
+                playerController?.seekTo(position)
                 showCastHelp.value = false
             },
             onDismiss = { showCastHelp.value = false },
@@ -977,7 +978,7 @@ internal fun releaseRetainedPlayerBeforeNavigation(
     }
 }
 
-private fun PlayerScreenRuntime.requestBack(afterExit: (() -> Unit)? = null) {
+internal fun PlayerScreenRuntime.requestBack(afterExit: (() -> Unit)? = null) {
     flushWatchProgress()
     val exitingController = playerLifecycleController
     args.onBack { afterRelease, releaseFailed ->
@@ -1390,7 +1391,7 @@ internal fun PlayerScreenRuntime.handlePlayerControlsEvent(type: String, value: 
         }
         "subtitleBottomOffsetDelta" -> {
             PlayerSettingsRepository.setSubtitleStyle(
-                subtitleStyle.copy(bottomOffset = (subtitleStyle.bottomOffset + value.toInt()).coerceIn(0, 200)),
+                subtitleStyle.copy(bottomOffset = (subtitleStyle.bottomOffset + value.toInt()).coerceIn(subtitleOffsetRange)),
             )
         }
         "subtitleTextColor" -> {

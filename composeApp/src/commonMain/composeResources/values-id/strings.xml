@@ -3487,4 +3487,6 @@
     <string name="calendar_no_shows">Simpan serial atau mulai menontonnya untuk melihat jadwalnya.</string>
     <string name="calendar_load_error">Beberapa tanggal rilis tidak dapat dimuat.</string>
     <string name="calendar_limited">Menampilkan hingga %1$d serial terbaru dan tersimpan.</string>
+    <string name="p2p_metered_warning">Koneksi seluler atau berkuota. Pemutaran P2P dapat menghabiskan beberapa GB. Lanjutkan?</string>
+    <string name="player_cast_mirror">Buka setelan pencerminan layar</string>
 </resources>

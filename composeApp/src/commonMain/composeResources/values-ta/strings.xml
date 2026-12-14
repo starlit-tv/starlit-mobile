@@ -3500,4 +3500,6 @@
     <string name="calendar_no_shows">அட்டவணையைப் பார்க்க ஒரு தொடரைச் சேமிக்கவும் அல்லது பார்க்கத் தொடங்கவும்.</string>
     <string name="calendar_load_error">சில வெளியீட்டுத் தேதிகளை ஏற்ற முடியவில்லை.</string>
     <string name="calendar_limited">சமீபத்தில் பார்த்த மற்றும் சேமித்த தொடர்களில் அதிகபட்சம் %1$d காட்டப்படுகின்றன.</string>
+    <string name="p2p_metered_warning">மொபைல் அல்லது அளவிடப்பட்ட இணைப்பு. P2P இயக்கம் பல GB தரவைப் பயன்படுத்தலாம். தொடரவா?</string>
+    <string name="player_cast_mirror">திரைப் பிரதிபலிப்பு அமைப்புகளைத் திற</string>
 </resources>

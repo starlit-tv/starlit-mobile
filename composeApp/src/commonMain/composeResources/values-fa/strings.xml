@@ -3497,4 +3497,6 @@
     <string name="calendar_no_shows">برای دیدن برنامه پخش، سریالی را ذخیره کنید یا تماشای آن را آغاز کنید.</string>
     <string name="calendar_load_error">بارگیری برخی تاریخ‌های انتشار ممکن نبود.</string>
     <string name="calendar_limited">حداکثر %1$d سریال اخیر و ذخیره‌شده نمایش داده می‌شود.</string>
+    <string name="p2p_metered_warning">اتصال همراه یا حجمی است. پخش P2P ممکن است چند گیگابایت مصرف کند. ادامه می‌دهید؟</string>
+    <string name="player_cast_mirror">باز کردن تنظیمات اشتراک صفحه</string>
 </resources>

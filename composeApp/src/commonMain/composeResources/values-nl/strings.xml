@@ -3532,4 +3532,6 @@
     <string name="calendar_no_shows">Sla een serie op of begin met kijken om het uitzendschema te zien.</string>
     <string name="calendar_load_error">Sommige releasedatums konden niet worden geladen.</string>
     <string name="calendar_limited">Er worden maximaal %1$d recente en opgeslagen series getoond.</string>
+    <string name="p2p_metered_warning">Mobiele verbinding of datalimiet. P2P kan meerdere GB verbruiken. Doorgaan?</string>
+    <string name="player_cast_mirror">Instellingen voor schermspiegeling openen</string>
 </resources>

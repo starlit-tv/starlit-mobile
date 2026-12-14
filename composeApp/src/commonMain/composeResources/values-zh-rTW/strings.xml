@@ -3515,4 +3515,6 @@
     <string name="calendar_no_shows">收藏一部影集或開始觀看，即可查看播出行程。</string>
     <string name="calendar_load_error">部分播出日期無法載入。</string>
     <string name="calendar_limited">最多顯示 %1$d 部最近觀看及已收藏的影集。</string>
+    <string name="p2p_metered_warning">目前使用行動網路或按流量計費的網路。P2P 播放可能耗用數 GB 流量。要繼續嗎？</string>
+    <string name="player_cast_mirror">開啟螢幕鏡像輸出設定</string>
 </resources>

@@ -9,6 +9,14 @@ import kotlin.test.assertTrue
 @androidx.annotation.OptIn(UnstableApi::class)
 class AndroidPlaybackBufferPolicyTest {
     @Test
+    fun quickStartOnlyReducesInitialTorrentBuffer() {
+        val quick = androidPlaybackBufferPolicy(true, quickStart = true)
+        assertEquals(2_000, quick.startMs)
+        assertEquals(12_000, quick.afterRebufferMs)
+        assertEquals(androidPlaybackBufferPolicy(false), androidPlaybackBufferPolicy(false, true))
+    }
+
+    @Test
     fun loopbackTorrentBuffersMoreBeforeStartingAndAfterStalling() {
         val normal = androidPlaybackBufferPolicy(isLoopbackSource = false)
         val torrent = androidPlaybackBufferPolicy(isLoopbackSource = true)

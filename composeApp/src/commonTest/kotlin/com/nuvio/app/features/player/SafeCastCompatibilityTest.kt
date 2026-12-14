@@ -14,6 +14,16 @@ class SafeCastCompatibilityTest {
     ) = assessCastCompatibility(url, headers, p2p, separateAudio)
 
     @Test
+    fun genericHeadersAreNotSentAndCredentialsRemainBlocked() {
+        val url = "https://media.example.org/clip.mp4"
+        val headers = mapOf("User-Agent" to "player", "accept" to "*/*")
+        assertEquals(CastCompatibility.PotentiallyCompatibleDirectMedia, check(url, headers))
+        for (name in listOf("Cookie", "X-Api-Key", "Referer", "Authorization")) {
+            assertEquals(CastCompatibility.AuthenticatedHeaders, check(url, headers + (name to "private")))
+        }
+    }
+
+    @Test
     fun localPeersAndCredentialsNeverQualifyForDirectCasting() {
         assertEquals(CastCompatibility.NoSource, check(null))
         assertEquals(CastCompatibility.PeerToPeerOrLocal, check("magnet:?xt=urn:btih:test", p2p = true))

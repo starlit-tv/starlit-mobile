@@ -3509,4 +3509,6 @@
     <string name="calendar_no_shows">שמרו סדרה או התחילו לצפות בה כדי לראות את לוח השידורים שלה.</string>
     <string name="calendar_load_error">לא ניתן היה לטעון חלק מתאריכי היציאה.</string>
     <string name="calendar_limited">מוצגות עד %1$d סדרות אחרונות ושמורות.</string>
+    <string name="p2p_metered_warning">חיבור סלולרי או מוגבל. הפעלת P2P עשויה לצרוך כמה ג׳יגה־בייט. להמשיך?</string>
+    <string name="player_cast_mirror">פתיחת הגדרות שיקוף המסך</string>
 </resources>

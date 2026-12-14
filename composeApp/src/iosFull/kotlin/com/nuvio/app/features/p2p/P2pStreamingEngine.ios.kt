@@ -167,7 +167,7 @@ actual object P2pStreamingEngine {
     private var generation = 0L
     private val knownTorrentIds = mutableMapOf<String, String>()
 
-    actual suspend fun startStream(request: P2pStreamRequest): String = startRequests.run {
+    actual suspend fun startStream(request: P2pStreamRequest, metered: Boolean): String = startRequests.run {
         val (acceptedStopEpoch, previousStop) = synchronized(controlLock) {
             stopEpoch to pendingStopJob
         }
@@ -490,7 +490,7 @@ actual object P2pStreamingEngine {
                 config.torrent_profile = when (configuration.torrentProfile) {
                     P2pTorrentProfile.SOFT -> NUVIO_ENGINE_TORRENT_PROFILE_SOFT
                     P2pTorrentProfile.BALANCED -> NUVIO_ENGINE_TORRENT_PROFILE_BALANCED
-                    P2pTorrentProfile.FAST -> NUVIO_ENGINE_TORRENT_PROFILE_FAST
+                    P2pTorrentProfile.FAST, P2pTorrentProfile.TURBO -> NUVIO_ENGINE_TORRENT_PROFILE_FAST
                 }
                 val output = alloc<CPointerVar<nuvio_engine>>()
                 checkStatus(nuvio_engine_create(config.ptr, output.ptr))

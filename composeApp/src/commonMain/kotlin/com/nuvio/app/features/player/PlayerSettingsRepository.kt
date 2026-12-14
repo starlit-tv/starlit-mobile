@@ -332,8 +332,8 @@ object PlayerSettingsRepository {
                 ?: SubtitleStyleState.DEFAULT.customizeAssStyles,
             fontSizeSp = (PlayerSettingsStorage.loadSubtitleFontSizeSp()
                 ?: SubtitleStyleState.DEFAULT.fontSizeSp).coerceIn(subtitleFontSizeRangeSp),
-            bottomOffset = PlayerSettingsStorage.loadSubtitleBottomOffset()
-                ?: SubtitleStyleState.DEFAULT.bottomOffset,
+            bottomOffset = (PlayerSettingsStorage.loadSubtitleBottomOffset()
+                ?: SubtitleStyleState.DEFAULT.bottomOffset).coerceIn(subtitleOffsetRange),
             stripSdh = PlayerSettingsStorage.loadSubtitleStripSdh()
                 ?: SubtitleStyleState.DEFAULT.stripSdh,
             useForcedSubtitles = PlayerSettingsStorage.loadSubtitleUseForcedSubtitles()
@@ -630,7 +630,10 @@ object PlayerSettingsRepository {
 
     fun setSubtitleStyle(style: SubtitleStyleState) {
         ensureLoaded()
-        val normalized = style.copy(fontSizeSp = style.fontSizeSp.coerceIn(subtitleFontSizeRangeSp))
+        val normalized = style.copy(
+            fontSizeSp = style.fontSizeSp.coerceIn(subtitleFontSizeRangeSp),
+            bottomOffset = style.bottomOffset.coerceIn(subtitleOffsetRange),
+        )
         if (subtitleStyle == normalized) return
         subtitleStyle = normalized
         publish()

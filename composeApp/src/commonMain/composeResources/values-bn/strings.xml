@@ -3491,4 +3491,6 @@
     <string name="calendar_no_shows">সময়সূচি দেখতে একটি সিরিজ সংরক্ষণ করুন বা দেখা শুরু করুন।</string>
     <string name="calendar_load_error">কিছু প্রকাশের তারিখ লোড করা যায়নি।</string>
     <string name="calendar_limited">সাম্প্রতিক ও সংরক্ষিত সর্বোচ্চ %1$dটি সিরিজ দেখানো হচ্ছে।</string>
+    <string name="p2p_metered_warning">মোবাইল বা সীমিত সংযোগ। P2P চালাতে কয়েক GB ডেটা খরচ হতে পারে। চালিয়ে যাবেন?</string>
+    <string name="player_cast_mirror">স্ক্রিন মিররিং সেটিংস খুলুন</string>
 </resources>

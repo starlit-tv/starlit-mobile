@@ -1,6 +1,12 @@
 package com.nuvio.app.features.player
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -55,7 +61,10 @@ internal fun assessCastCompatibility(
     if (url.startsWith("magnet:", true) || url.startsWith("file:", true) ||
         url.startsWith("content:", true) || url.startsWith("rtsp:", true))
         return CastCompatibility.PeerToPeerOrLocal
-    if (sourceHeaders.isNotEmpty()) return CastCompatibility.AuthenticatedHeaders
+    // The receiver supplies its own generic HTTP headers. Never forward their values.
+    if (sourceHeaders.keys.any { it.lowercase() !in setOf("user-agent", "accept", "accept-language") }) {
+        return CastCompatibility.AuthenticatedHeaders
+    }
     if (hasSeparateAudio) return CastCompatibility.SeparateAudio
     if (!url.startsWith("https://", ignoreCase = true)) return CastCompatibility.NonHttpsSource
     if (url != sourceUrl || '?' in url || '#' in url || url.length > 2048 || '\\' in url ||
@@ -100,17 +109,21 @@ internal fun CastCompatibilityDialog(
     sourceUrl: String?,
     resumePositionMs: Long,
     onCastStarted: () -> Unit,
+    onDisconnect: (Long) -> Unit,
     onDismiss: () -> Unit,
 ) {
     val tokens = MaterialTheme.nuvio
+    var controlling by remember(sourceUrl, eligibility) { mutableStateOf(false) }
     DialogSurface(
         onDismissRequest = onDismiss,
-        title = stringResource(Res.string.player_cast_availability_title),
-        message = stringResource(if (CastSenderSupported) Res.string.player_cast_sender_intro
+        modifier = Modifier.verticalScroll(rememberScrollState()),
+        title = stringResource(if (controlling) Res.string.player_cast_sender_connected
+            else Res.string.player_cast_availability_title),
+        message = if (controlling) null else stringResource(if (CastSenderSupported) Res.string.player_cast_sender_intro
             else Res.string.player_cast_not_configured),
     ) {
         // The reason for this source sits in its own panel so it reads as the answer.
-        Row(
+        if (!controlling) Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(tokens.shapes.compactCard)
@@ -136,7 +149,9 @@ internal fun CastCompatibilityDialog(
                 color = tokens.colors.textPrimary,
             )
         }
-        DialogHint(stringResource(Res.string.player_cast_alternative))
+        if (!controlling && eligibility != CastCompatibility.PotentiallyCompatibleDirectMedia) {
+            DialogHint(stringResource(Res.string.player_cast_alternative))
+        }
         if (CastSenderSupported) {
             CastSenderControls(
                 // Keep disconnect/remote controls reachable after a source switch,
@@ -146,6 +161,8 @@ internal fun CastCompatibilityDialog(
                 }.orEmpty(),
                 resumePositionMs = resumePositionMs,
                 onCastStarted = onCastStarted,
+                onControllerVisible = { controlling = it },
+                onDisconnect = onDisconnect,
             )
         }
         DialogButtons {
@@ -166,4 +183,6 @@ internal expect fun CastSenderControls(
     sourceUrl: String,
     resumePositionMs: Long,
     onCastStarted: () -> Unit,
+    onControllerVisible: (Boolean) -> Unit,
+    onDisconnect: (Long) -> Unit,
 )

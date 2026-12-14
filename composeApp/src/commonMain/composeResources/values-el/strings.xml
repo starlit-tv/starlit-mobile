@@ -3501,4 +3501,6 @@
     <string name="calendar_no_shows">Αποθήκευσε μια σειρά ή ξεκίνα να την παρακολουθείς για να δεις το πρόγραμμά της.</string>
     <string name="calendar_load_error">Δεν ήταν δυνατή η φόρτωση ορισμένων ημερομηνιών κυκλοφορίας.</string>
     <string name="calendar_limited">Εμφανίζονται έως %1$d πρόσφατες και αποθηκευμένες σειρές.</string>
+    <string name="p2p_metered_warning">Σύνδεση κινητής ή με χρέωση. Η αναπαραγωγή P2P μπορεί να καταναλώσει αρκετά GB. Συνέχεια;</string>
+    <string name="player_cast_mirror">Ρυθμίσεις κατοπτρισμού οθόνης</string>
 </resources>

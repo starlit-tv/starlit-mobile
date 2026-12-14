@@ -39,6 +39,15 @@ internal actual object P2pSettingsStorage {
         saveBoolean(hideTorrentStatsKey, enabled)
     }
 
+    fun mobileProfile(): P2pTorrentProfile =
+        loadString("mobile_torrent_profile")?.let { stored ->
+            P2pTorrentProfile.entries.firstOrNull { it.name == stored }
+        } ?: P2pTorrentProfile.SOFT
+
+    fun saveMobileProfile(profile: P2pTorrentProfile) {
+        saveString("mobile_torrent_profile", profile.name)
+    }
+
     actual fun loadTorrentProfile(): String? = loadString(torrentProfileKey)
 
     actual fun saveTorrentProfile(profile: String) {

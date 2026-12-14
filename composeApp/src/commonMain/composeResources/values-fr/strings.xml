@@ -3545,4 +3545,6 @@
     <string name="calendar_no_shows">Enregistrez une série ou commencez à la regarder pour voir son calendrier.</string>
     <string name="calendar_load_error">Certaines dates de sortie n’ont pas pu être chargées.</string>
     <string name="calendar_limited">Affichage de %1$d séries récentes et enregistrées au maximum.</string>
+    <string name="p2p_metered_warning">Connexion mobile ou limitée. La lecture P2P peut consommer plusieurs Go. Continuer ?</string>
+    <string name="player_cast_mirror">Ouvrir les paramètres de recopie d’écran</string>
 </resources>

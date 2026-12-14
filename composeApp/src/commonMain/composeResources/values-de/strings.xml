@@ -3500,4 +3500,6 @@
     <string name="calendar_no_shows">Speichere eine Serie oder beginne sie anzusehen, um ihren Zeitplan zu sehen.</string>
     <string name="calendar_load_error">Einige Veröffentlichungstermine konnten nicht geladen werden.</string>
     <string name="calendar_limited">Bis zu %1$d zuletzt angesehene und gespeicherte Serien werden angezeigt.</string>
+    <string name="p2p_metered_warning">Mobile oder getaktete Verbindung. Die P2P-Wiedergabe kann mehrere GB verbrauchen. Fortfahren?</string>
+    <string name="player_cast_mirror">Einstellungen zur Bildschirmspiegelung öffnen</string>
 </resources>

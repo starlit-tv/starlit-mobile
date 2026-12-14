@@ -3530,4 +3530,6 @@
     <string name="calendar_no_shows">Zapisz serial lub zacznij go oglądać, aby zobaczyć jego harmonogram.</string>
     <string name="calendar_load_error">Nie udało się wczytać niektórych dat premier.</string>
     <string name="calendar_limited">Wyświetlanych jest do %1$d ostatnio oglądanych i zapisanych seriali.</string>
+    <string name="p2p_metered_warning">Połączenie komórkowe lub taryfowe. Odtwarzanie P2P może zużyć kilka GB. Kontynuować?</string>
+    <string name="player_cast_mirror">Otwórz ustawienia kopii ekranu</string>
 </resources>

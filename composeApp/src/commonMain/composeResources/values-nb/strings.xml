@@ -3508,4 +3508,6 @@ Du bruker denne funksjonen helt på eget ansvar. P2P kan deaktiveres når som he
     <string name="calendar_no_shows">Lagre en serie eller begynn å se på den for å se sendeplanen.</string>
     <string name="calendar_load_error">Noen utgivelsesdatoer kunne ikke lastes inn.</string>
     <string name="calendar_limited">Viser opptil %1$d nylige og lagrede serier.</string>
+    <string name="p2p_metered_warning">Mobilnett eller forbruksmålt tilkobling. P2P-avspilling kan bruke flere GB. Fortsette?</string>
+    <string name="player_cast_mirror">Åpne innstillinger for skjermspeiling</string>
 </resources>

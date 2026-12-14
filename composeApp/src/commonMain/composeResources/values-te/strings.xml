@@ -3497,4 +3497,6 @@
     <string name="calendar_no_shows">షెడ్యూల్ చూడటానికి సిరీస్‌ను సేవ్ చేయండి లేదా చూడటం ప్రారంభించండి.</string>
     <string name="calendar_load_error">కొన్ని విడుదల తేదీలను లోడ్ చేయలేకపోయాము.</string>
     <string name="calendar_limited">ఇటీవల చూసిన మరియు సేవ్ చేసిన సిరీస్‌లలో గరిష్ఠంగా %1$d చూపబడుతున్నాయి.</string>
+    <string name="p2p_metered_warning">మొబైల్ లేదా పరిమిత కనెక్షన్. P2P ప్లేబ్యాక్ అనేక GBల డేటాను వాడవచ్చు. కొనసాగించాలా?</string>
+    <string name="player_cast_mirror">స్క్రీన్ మిర్రరింగ్ సెట్టింగ్‌లు తెరవండి</string>
 </resources>

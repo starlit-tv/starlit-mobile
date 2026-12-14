@@ -3520,4 +3520,6 @@
     <string name="calendar_no_shows">シリーズを保存するか視聴を開始すると、配信予定を確認できます。</string>
     <string name="calendar_load_error">一部の配信日を読み込めませんでした。</string>
     <string name="calendar_limited">最近視聴したシリーズと保存済みシリーズを最大%1$d件表示しています。</string>
+    <string name="p2p_metered_warning">モバイル回線または従量制接続です。P2P 再生で数 GB の通信量が発生する場合があります。続行しますか？</string>
+    <string name="player_cast_mirror">画面ミラーリング設定を開く</string>
 </resources>

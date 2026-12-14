@@ -55,16 +55,18 @@ internal fun buildNuvioEngineConfig(
     uploadEnabled: Boolean,
     torrentProfile: P2pTorrentProfile,
     diskCacheCapacityBytes: Long,
+    metered: Boolean = false,
 ): NuvioEngineConfig = NuvioEngineConfig(
+    warmTorrentTimeoutMilliseconds = if (metered) 1_000 else 60_000,
     dataDirectory = stateDirectory,
     cacheDirectory = cacheDirectory,
     diskCacheCapacityBytes = diskCacheCapacityBytes,
     torrentProfile = when (torrentProfile) {
         P2pTorrentProfile.SOFT -> NuvioTorrentProfile.Soft
         P2pTorrentProfile.BALANCED -> NuvioTorrentProfile.Balanced
-        P2pTorrentProfile.FAST -> NuvioTorrentProfile.Fast
+        P2pTorrentProfile.FAST, P2pTorrentProfile.TURBO -> NuvioTorrentProfile.Fast
     },
-    uploadMode = if (uploadEnabled) {
+    uploadMode = if (uploadEnabled && !metered) {
         NuvioUploadMode.Unlimited
     } else {
         NuvioUploadMode.Disabled
@@ -111,6 +113,7 @@ internal fun unexpectedTorrentError(
 
 actual object P2pStreamingEngine {
     private data class EngineConfigurationKey(
+        val metered: Boolean,
         val uploadEnabled: Boolean,
         val torrentProfile: P2pTorrentProfile,
         val diskCacheCapacityBytes: Long,
@@ -153,11 +156,11 @@ actual object P2pStreamingEngine {
         appContext = context.applicationContext
     }
 
-    actual suspend fun startStream(request: P2pStreamRequest): String = startRequests.run {
+    actual suspend fun startStream(request: P2pStreamRequest, metered: Boolean): String = startRequests.run {
         withContext(Dispatchers.IO) {
             startMutex.withLock {
                 currentCoroutineContext().ensureActive()
-                startStreamLocked(request)
+                startStreamLocked(request, metered)
             }
         }
     }
@@ -196,7 +199,7 @@ actual object P2pStreamingEngine {
         }
     }
 
-    private suspend fun startStreamLocked(request: P2pStreamRequest): String {
+    private suspend fun startStreamLocked(request: P2pStreamRequest, metered: Boolean): String {
         val requestSequence = nextDiagnosticRequestSequence()
         val startedAtMs = SystemClock.elapsedRealtime()
         val phase = AtomicReference("stop_previous")
@@ -221,7 +224,7 @@ actual object P2pStreamingEngine {
             logPhase(requestSequence, startedAtMs, phase.get())
 
             phase.set("ensure_engine")
-            val resolvedEngine = ensureEngine()
+            val resolvedEngine = ensureEngine(metered)
             activeEngine = resolvedEngine
             payloadDownloadBaseline = resolvedEngine.stats.value.totalPayloadDownloadBytes
             ensureCurrentGeneration(generation)
@@ -314,6 +317,7 @@ actual object P2pStreamingEngine {
                     generation = generation,
                     state = P2pStreamingState.Streaming(
                         localUrl = stream.url,
+                        quickStart = engineConfigurationKey?.torrentProfile == P2pTorrentProfile.TURBO,
                         downloadSpeed = initialAggregate.downloadRateBytesPerSecond,
                         uploadSpeed = initialAggregate.uploadRateBytesPerSecond,
                         peers = initialAggregate.connectedPeers,
@@ -507,13 +511,14 @@ actual object P2pStreamingEngine {
         }
     }
 
-    private suspend fun ensureEngine(): NuvioEngine {
+    private suspend fun ensureEngine(metered: Boolean = false): NuvioEngine {
         val startedAtMs = SystemClock.elapsedRealtime()
         P2pSettingsRepository.ensureLoaded()
         val settings = P2pSettingsRepository.uiState.value
         val configurationKey = EngineConfigurationKey(
+            metered = metered,
             uploadEnabled = settings.enableUpload,
-            torrentProfile = settings.torrentProfile,
+            torrentProfile = if (metered) P2pSettingsStorage.mobileProfile() else settings.torrentProfile,
             diskCacheCapacityBytes = settings.cacheSize.bytes,
         )
         engine?.takeIf { engineConfigurationKey == configurationKey }?.let {
@@ -537,6 +542,7 @@ actual object P2pStreamingEngine {
             buildNuvioEngineConfig(
                 stateDirectory = stateDirectory,
                 cacheDirectory = cacheDirectory,
+                metered = configurationKey.metered,
                 uploadEnabled = configurationKey.uploadEnabled,
                 torrentProfile = configurationKey.torrentProfile,
                 diskCacheCapacityBytes = configurationKey.diskCacheCapacityBytes,
