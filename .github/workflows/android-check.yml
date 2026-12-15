@@ -78,10 +78,15 @@ jobs:
           name: starlit-android-engine
           path: build/starlit-android-engine
       - run: python3 scripts/verify-starlit-android-engine.py
-      - name: Provision checksum-verified Robolectric Android 14 SDK
+      - name: Cache pinned Robolectric SDKs
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/starlit-robolectric/org/robolectric/android-all-instrumented
+          key: robolectric-${{ runner.os }}-${{ hashFiles('scripts/prepare-robolectric-sdk.sh') }}
+      - name: Verify Robolectric SDKs for all tested Android versions
         shell: bash
         run: |
-          repository="$HOME/.m2/repository"
+          repository="$HOME/.m2/starlit-robolectric"
           bash scripts/prepare-robolectric-sdk.sh "$repository"
           echo "STARLIT_ROBOLECTRIC_MAVEN_LOCAL=$repository" >> "$GITHUB_ENV"
       - name: Build and test Android
