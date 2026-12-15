@@ -26,13 +26,14 @@ provision() {
         return
     fi
 
-    # Both URLs are official Maven Central endpoints. Integrity errors are
-    # fatal; only a transport failure may fall back to the other endpoint.
-    for host in repo.maven.apache.org repo1.maven.org; do
+    # Try a mirror only for transport failures. After a rate-limited retry,
+    # curl can exit without writing a file. Never verify an earlier attempt.
+    for host in repo.maven.apache.org repo1.maven.org maven-central.storage-download.googleapis.com; do
+        rm -f -- "$temporary"
         if curl --fail --location --silent --show-error \
             --retry 3 --retry-all-errors --retry-delay 5 --retry-max-time 120 \
             --connect-timeout 20 --max-time 240 \
-            "https://$host/maven2/$module/$name" -o "$temporary"; then
+            "https://$host/maven2/$module/$name" -o "$temporary" && [[ -s "$temporary" ]]; then
             if ! verify "$checksum" "$temporary"; then
                 echo "Robolectric $name SHA-512 mismatch." >&2
                 return 1
