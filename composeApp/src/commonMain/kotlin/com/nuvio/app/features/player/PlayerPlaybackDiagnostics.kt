@@ -1,6 +1,7 @@
 package com.nuvio.app.features.player
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -24,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
@@ -230,7 +232,17 @@ internal fun PlaybackDiagnosticsDialog(
             }
         },
     ) { wide ->
-        DiagnosticsGrid(metrics = metrics, columns = if (wide) 3 else 2)
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            // Reserve enough space for the status dot and reading at the current text scale.
+            val minTile = 132.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)
+            val gap = NuvioTokens.Space.s8
+            val columns = when {
+                wide && maxWidth >= minTile * 3 + gap * 2 -> 3
+                maxWidth >= minTile * 2 + gap -> 2
+                else -> 1
+            }
+            DiagnosticsGrid(metrics = metrics, columns = columns)
+        }
         DialogHint(stringResource(Res.string.player_diagnostics_help))
     }
 }
