@@ -1,12 +1,16 @@
 package com.nuvio.app.features.player
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -18,20 +22,20 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.nuvio.app.core.network.NetworkCondition
 import com.nuvio.app.core.network.NetworkStatusRepository
-import com.nuvio.app.core.ui.DialogButton
-import com.nuvio.app.core.ui.DialogButtonStyle
-import com.nuvio.app.core.ui.DialogButtons
 import com.nuvio.app.core.ui.DialogHint
-import com.nuvio.app.core.ui.DialogSurface
+import com.nuvio.app.core.ui.NuvioActionSize
+import com.nuvio.app.core.ui.NuvioCompactActionButton
+import com.nuvio.app.core.ui.NuvioCompactActionTone
+import com.nuvio.app.core.ui.NuvioIconActionButton
 import com.nuvio.app.core.ui.NuvioToastController
+import com.nuvio.app.core.ui.NuvioTokens
 import com.nuvio.app.core.ui.nuvio
 import nuvio.composeapp.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
@@ -113,6 +117,14 @@ internal fun safeDiagnosticsReport(
     appendLine("Decoder: ${metrics.decoderMode.name}")
 }
 
+/** One reading in the diagnostics grid. A muted value is one the player could not measure. */
+private data class DiagnosticsMetric(
+    val label: String,
+    val value: String,
+    val muted: Boolean = false,
+    val statusColor: Color? = null,
+)
+
 @Composable
 internal fun PlaybackDiagnosticsDialog(
     snapshot: PlayerPlaybackSnapshot,
@@ -124,90 +136,148 @@ internal fun PlaybackDiagnosticsDialog(
     LaunchedEffect(snapshot) { rebufferEvents = session.update(snapshot) }
     val network by NetworkStatusRepository.uiState.collectAsState()
     val clipboard = LocalClipboardManager.current
-    val tokens = MaterialTheme.nuvio
+    val colors = MaterialTheme.nuvio.colors
     val copiedLabel = stringResource(Res.string.player_diagnostics_copied)
-    val rows = listOf(
-        stringResource(Res.string.player_diagnostics_phase) to stringResource(
-            when (data.phase) {
-                SafePlaybackPhase.Ended -> Res.string.player_diagnostics_ended
-                SafePlaybackPhase.Buffering -> Res.string.player_diagnostics_buffering
-                SafePlaybackPhase.Playing -> Res.string.player_diagnostics_playing
-                SafePlaybackPhase.PausedOrIdle -> Res.string.player_diagnostics_paused
-            },
+    val copyLabel = stringResource(Res.string.player_diagnostics_copy)
+    val unavailable = stringResource(Res.string.player_diagnostics_unavailable)
+    val copyReport: () -> Unit = {
+        clipboard.setText(AnnotatedString(safeDiagnosticsReport(data, network.condition, rebufferEvents)))
+        NuvioToastController.show(copiedLabel)
+    }
+    val (phaseLabel, phaseColor) = when (data.phase) {
+        SafePlaybackPhase.Playing -> Res.string.player_diagnostics_playing to colors.success
+        SafePlaybackPhase.Buffering -> Res.string.player_diagnostics_buffering to colors.warning
+        SafePlaybackPhase.PausedOrIdle -> Res.string.player_diagnostics_paused to colors.textMuted
+        SafePlaybackPhase.Ended -> Res.string.player_diagnostics_ended to colors.textMuted
+    }
+    val (networkLabel, networkColor) = when (network.condition) {
+        NetworkCondition.Online -> Res.string.player_diagnostics_network_online to colors.success
+        NetworkCondition.NoInternet -> Res.string.player_diagnostics_network_offline to colors.danger
+        NetworkCondition.ServersUnreachable -> Res.string.player_diagnostics_network_services to colors.warning
+        NetworkCondition.Checking -> Res.string.player_diagnostics_network_checking to colors.textMuted
+        NetworkCondition.Unknown -> Res.string.player_diagnostics_unavailable to colors.textMuted
+    }
+    val hasResolution = data.resolution != "Unavailable"
+    // In three columns the rows read as video, then timeline, then network.
+    val metrics = listOf(
+        DiagnosticsMetric(
+            label = stringResource(Res.string.player_diagnostics_resolution),
+            value = if (hasResolution) data.resolution else unavailable,
+            muted = !hasResolution,
         ),
-        stringResource(Res.string.player_diagnostics_resolution) to data.resolution,
-        stringResource(Res.string.player_diagnostics_position) to
-            data.positionSeconds.toString() + "s" + (data.durationSeconds?.let { " / ${it}s" } ?: ""),
-        stringResource(Res.string.player_diagnostics_buffer) to "${data.bufferAheadSeconds}s",
-        stringResource(Res.string.player_diagnostics_speed) to (data.playbackSpeed?.let { "${it}×" }
-            ?: stringResource(Res.string.player_diagnostics_unavailable)),
-        stringResource(Res.string.player_diagnostics_rebuffers) to rebufferEvents.toString(),
-        stringResource(Res.string.player_diagnostics_network_status) to stringResource(
-            when (network.condition) {
-                NetworkCondition.Online -> Res.string.player_diagnostics_network_online
-                NetworkCondition.NoInternet -> Res.string.player_diagnostics_network_offline
-                NetworkCondition.ServersUnreachable -> Res.string.player_diagnostics_network_services
-                NetworkCondition.Checking -> Res.string.player_diagnostics_network_checking
-                NetworkCondition.Unknown -> Res.string.player_diagnostics_unavailable
+        DiagnosticsMetric(
+            label = stringResource(Res.string.player_diagnostics_decoder),
+            value = when (data.decoderMode) {
+                PlaybackDecoderMode.Hardware -> "Hardware"
+                PlaybackDecoderMode.Software -> "Software"
+                PlaybackDecoderMode.Unknown -> unavailable
             },
+            muted = data.decoderMode == PlaybackDecoderMode.Unknown,
         ),
-        stringResource(Res.string.player_diagnostics_network) to stringResource(Res.string.player_diagnostics_unavailable),
-        stringResource(Res.string.player_diagnostics_decoder) to when (data.decoderMode) {
-            PlaybackDecoderMode.Hardware -> "Hardware"
-            PlaybackDecoderMode.Software -> "Software"
-            PlaybackDecoderMode.Unknown -> stringResource(Res.string.player_diagnostics_unavailable)
-        },
+        DiagnosticsMetric(
+            label = stringResource(Res.string.player_diagnostics_speed),
+            value = data.playbackSpeed?.let { "${it}×" } ?: unavailable,
+            muted = data.playbackSpeed == null,
+        ),
+        DiagnosticsMetric(
+            label = stringResource(Res.string.player_diagnostics_position),
+            value = formatPlaybackTime(data.positionSeconds * 1_000L) +
+                (data.durationSeconds?.let { " / " + formatPlaybackTime(it * 1_000L) } ?: ""),
+        ),
+        DiagnosticsMetric(
+            label = stringResource(Res.string.player_diagnostics_buffer),
+            value = "${data.bufferAheadSeconds}s",
+        ),
+        DiagnosticsMetric(
+            label = stringResource(Res.string.player_diagnostics_rebuffers),
+            value = rebufferEvents.toString(),
+        ),
+        DiagnosticsMetric(
+            label = stringResource(Res.string.player_diagnostics_network_status),
+            value = stringResource(networkLabel),
+            muted = network.condition == NetworkCondition.Unknown,
+            statusColor = networkColor,
+        ),
+        DiagnosticsMetric(
+            label = stringResource(Res.string.player_diagnostics_network),
+            value = unavailable,
+            muted = true,
+        ),
     )
-    DialogSurface(
-        onDismissRequest = onDismiss,
+    PlayerInfoDialog(
+        icon = PlayerControlIcons.Diagnostics,
         title = stringResource(Res.string.player_diagnostics_title),
-    ) {
-        // One quiet panel holds the readings so label/value pairs line up like a table.
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(tokens.shapes.compactCard)
-                .background(tokens.colors.textPrimary.copy(alpha = tokens.opacity.subtle))
-                .padding(horizontal = 14.dp, vertical = 4.dp),
-        ) {
-            rows.forEachIndexed { index, (label, value) ->
-                if (index > 0) HorizontalDivider(color = tokens.colors.borderSubtle)
-                DiagnosticsLine(label, value)
+        onDismiss = onDismiss,
+        subtitle = { PlayerInfoStatus(text = stringResource(phaseLabel), color = phaseColor) },
+        headerActions = { wide ->
+            if (wide) {
+                NuvioCompactActionButton(
+                    label = copyLabel,
+                    modifier = Modifier.widthIn(max = 200.dp),
+                    icon = Icons.Rounded.ContentCopy,
+                    onClick = copyReport,
+                    tone = NuvioCompactActionTone.Secondary,
+                    size = NuvioActionSize.Small,
+                )
+            } else {
+                NuvioIconActionButton(
+                    icon = Icons.Rounded.ContentCopy,
+                    contentDescription = copyLabel,
+                    onClick = copyReport,
+                    tone = NuvioCompactActionTone.Secondary,
+                    size = NuvioActionSize.Medium,
+                )
             }
-        }
+        },
+    ) { wide ->
+        DiagnosticsGrid(metrics = metrics, columns = if (wide) 3 else 2)
         DialogHint(stringResource(Res.string.player_diagnostics_help))
-        DialogButtons {
-            DialogButton(
-                text = stringResource(Res.string.player_diagnostics_copy),
-                onClick = {
-                    clipboard.setText(AnnotatedString(safeDiagnosticsReport(data, network.condition, rebufferEvents)))
-                    NuvioToastController.show(copiedLabel)
-                },
-            )
-            DialogButton(
-                text = stringResource(Res.string.action_close),
-                onClick = onDismiss,
-                style = DialogButtonStyle.Primary,
-            )
+    }
+}
+
+/** Tiles in rows of [columns]; tiles in a row share a height so their values line up. */
+@Composable
+private fun DiagnosticsGrid(metrics: List<DiagnosticsMetric>, columns: Int) {
+    Column(verticalArrangement = Arrangement.spacedBy(NuvioTokens.Space.s8)) {
+        metrics.chunked(columns).forEach { row ->
+            Row(
+                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+                horizontalArrangement = Arrangement.spacedBy(NuvioTokens.Space.s8),
+            ) {
+                row.forEach { metric ->
+                    DiagnosticsTile(metric, Modifier.weight(1f).fillMaxHeight())
+                }
+            }
         }
     }
 }
 
 @Composable
-private fun DiagnosticsLine(label: String, value: String) {
-    val colors = MaterialTheme.nuvio.colors
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.CenterVertically,
+private fun DiagnosticsTile(metric: DiagnosticsMetric, modifier: Modifier = Modifier) {
+    val tokens = MaterialTheme.nuvio
+    Column(
+        modifier = modifier
+            .semantics(mergeDescendants = true) {}
+            .playerInfoPanel(tokens)
+            .padding(horizontal = NuvioTokens.Space.s14, vertical = NuvioTokens.Space.s12),
+        verticalArrangement = Arrangement.SpaceBetween,
     ) {
-        Text(label, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = colors.textSecondary)
         Text(
-            value,
-            style = MaterialTheme.typography.bodyMedium,
-            fontWeight = FontWeight.Medium,
-            color = colors.textPrimary,
-            textAlign = TextAlign.End,
+            text = metric.label,
+            modifier = Modifier.padding(bottom = NuvioTokens.Space.s6),
+            style = MaterialTheme.typography.bodySmall,
+            color = tokens.colors.textMuted,
         )
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(NuvioTokens.Space.s8),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            metric.statusColor?.let { PlayerInfoDot(it) }
+            Text(
+                text = metric.value,
+                style = MaterialTheme.typography.titleMedium,
+                color = if (metric.muted) tokens.colors.textMuted else tokens.colors.textPrimary,
+            )
+        }
     }
 }

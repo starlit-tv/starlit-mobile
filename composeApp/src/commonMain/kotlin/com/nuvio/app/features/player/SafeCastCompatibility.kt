@@ -1,32 +1,28 @@
 package com.nuvio.app.features.player
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Block
+import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
-import com.nuvio.app.core.ui.DialogButton
-import com.nuvio.app.core.ui.DialogButtonStyle
-import com.nuvio.app.core.ui.DialogButtons
 import com.nuvio.app.core.ui.DialogHint
-import com.nuvio.app.core.ui.DialogSurface
+import com.nuvio.app.core.ui.NuvioTokens
 import com.nuvio.app.core.ui.nuvio
 import nuvio.composeapp.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
@@ -114,25 +110,28 @@ internal fun CastCompatibilityDialog(
 ) {
     val tokens = MaterialTheme.nuvio
     var controlling by remember(sourceUrl, eligibility) { mutableStateOf(false) }
-    DialogSurface(
-        onDismissRequest = onDismiss,
-        modifier = Modifier.verticalScroll(rememberScrollState()),
+    val colors = tokens.colors
+    val (statusIcon, statusTint) = when (eligibility) {
+        CastCompatibility.PotentiallyCompatibleDirectMedia -> Icons.Rounded.CheckCircle to colors.success
+        CastCompatibility.NoSource -> Icons.Rounded.Info to colors.textMuted
+        else -> Icons.Rounded.Block to colors.warning
+    }
+    PlayerInfoDialog(
+        icon = PlayerControlIcons.Cast,
         title = stringResource(if (controlling) Res.string.player_cast_sender_connected
             else Res.string.player_cast_availability_title),
-        message = if (controlling) null else stringResource(if (CastSenderSupported) Res.string.player_cast_sender_intro
-            else Res.string.player_cast_not_configured),
+        onDismiss = onDismiss,
     ) {
-        // The reason for this source sits in its own panel so it reads as the answer.
+        // The verdict for this source comes first, tinted so it reads as the answer.
         if (!controlling) Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(tokens.shapes.compactCard)
-                .background(tokens.colors.textPrimary.copy(alpha = tokens.opacity.subtle))
-                .padding(14.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalAlignment = Alignment.Top,
+                .playerInfoPanel(tokens, tint = statusTint)
+                .padding(horizontal = NuvioTokens.Space.s14, vertical = NuvioTokens.Space.s12),
+            horizontalArrangement = Arrangement.spacedBy(NuvioTokens.Space.s12),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(Icons.Rounded.Info, contentDescription = null, tint = tokens.colors.accent, modifier = Modifier.size(20.dp))
+            Icon(statusIcon, contentDescription = null, tint = statusTint, modifier = Modifier.size(22.dp))
             Text(
                 stringResource(when (eligibility) {
                     CastCompatibility.NoSource -> Res.string.player_cast_no_source
@@ -146,11 +145,8 @@ internal fun CastCompatibilityDialog(
                     CastCompatibility.PotentiallyCompatibleDirectMedia -> Res.string.player_cast_candidate
                 }),
                 style = MaterialTheme.typography.bodyMedium,
-                color = tokens.colors.textPrimary,
+                color = colors.textPrimary,
             )
-        }
-        if (!controlling && eligibility != CastCompatibility.PotentiallyCompatibleDirectMedia) {
-            DialogHint(stringResource(Res.string.player_cast_alternative))
         }
         if (CastSenderSupported) {
             CastSenderControls(
@@ -165,12 +161,13 @@ internal fun CastCompatibilityDialog(
                 onDisconnect = onDisconnect,
             )
         }
-        DialogButtons {
-            DialogButton(
-                text = stringResource(Res.string.action_close),
-                onClick = onDismiss,
-                style = DialogButtonStyle.Primary,
-            )
+        // How casting works, as fine print under the answer and the controls.
+        if (!controlling) Column(verticalArrangement = Arrangement.spacedBy(NuvioTokens.Space.s6)) {
+            DialogHint(stringResource(if (CastSenderSupported) Res.string.player_cast_sender_intro
+                else Res.string.player_cast_not_configured))
+            if (eligibility != CastCompatibility.PotentiallyCompatibleDirectMedia) {
+                DialogHint(stringResource(Res.string.player_cast_alternative))
+            }
         }
     }
 }

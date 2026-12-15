@@ -2,28 +2,22 @@ package com.nuvio.app.features.player
 
 import android.content.Intent
 import android.provider.Settings
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.runtime.LaunchedEffect
-import kotlinx.coroutines.delay
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Button
-import androidx.compose.material3.Checkbox
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.mediarouter.app.MediaRouteButton
 import com.google.android.gms.cast.MediaInfo
@@ -34,6 +28,9 @@ import com.google.android.gms.cast.framework.CastSession
 import com.google.android.gms.cast.framework.SessionManagerListener
 import com.google.android.gms.cast.framework.media.RemoteMediaClient
 import com.nuvio.app.core.ui.NuvioToastController
+import com.nuvio.app.core.ui.NuvioTokens
+import com.nuvio.app.core.ui.nuvio
+import kotlinx.coroutines.delay
 import nuvio.composeapp.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
 
@@ -184,14 +181,27 @@ internal actual fun CastSenderControls(
         if (manager != null && receiver == null) return
     }
     if (manager == null) {
-        Text(stringResource(Res.string.player_cast_sender_unavailable))
+        val tokens = MaterialTheme.nuvio
+        Text(
+            text = stringResource(Res.string.player_cast_sender_unavailable),
+            modifier = Modifier
+                .fillMaxWidth()
+                .playerInfoPanel(tokens)
+                .padding(horizontal = NuvioTokens.Space.s14, vertical = NuvioTokens.Space.s12),
+            style = MaterialTheme.typography.bodyMedium,
+            color = tokens.colors.textSecondary,
+        )
         return
     }
 
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    CastReceiverPanel(
+        consent = consent,
+        mimeType = mimeType,
+        hasRemoteMedia = hasRemoteMedia,
+        remotePlaying = remotePlaying,
+        receiverButton = {
             AndroidView(
-                modifier = Modifier.size(48.dp),
+                modifier = Modifier.size(NuvioTokens.Space.s48),
                 factory = { viewContext ->
                     MediaRouteButton(viewContext).apply {
                         CastButtonFactory.setUpMediaRouteButton(viewContext, this)
@@ -199,92 +209,64 @@ internal actual fun CastSenderControls(
                     }
                 },
             )
-            Text(stringResource(if (consent.receiverId != null) Res.string.player_cast_sender_connected
-                else Res.string.player_cast_sender_connect))
-        }
-        if (mimeType != null) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Checkbox(
-                checked = consent.rightsConfirmed,
-                enabled = consent.receiverId != null && !consent.loading,
-                onCheckedChange = { consent.rightsConfirmed = it },
-            )
-            Text(stringResource(Res.string.player_cast_sender_rights))
-        }
-        if (consent.receiverId != null) {
-            if (mimeType != null) Button(
-                enabled = consent.rightsConfirmed && !consent.loading,
-                onClick = {
-                    val session = manager.currentCastSession?.takeIf { it.isConnected }
-                    val client = session?.remoteMediaClient
-                    loadFailed = false
-                    val requestId = consent.beginLoad(session.connectedReceiverId())
-                    if (client == null || requestId == null) {
-                        if (requestId != null) consent.completeLoad(requestId, null)
-                        NuvioToastController.show(failedLabel)
-                    } else {
-                        // No title, URL query, tracking token or source headers
-                        // are copied into Cast metadata or diagnostics.
-                        runCatching {
-                            val mediaInfo = MediaInfo.Builder(sourceUrl)
-                                .setContentUrl(sourceUrl)
-                                .setStreamType(MediaInfo.STREAM_TYPE_BUFFERED)
-                                .setContentType(mimeType)
-                                .build()
-                            val request = MediaLoadRequestData.Builder()
-                                .setMediaInfo(mediaInfo)
-                                .setAutoplay(true)
-                                .setCurrentTime(resumePositionMs.coerceIn(0L, 172_800_000L))
-                                .build()
-                            client.load(request).setResultCallback { result ->
-                                val currentSession = manager.currentCastSession?.takeIf { it.isConnected }
-                                val id = currentSession.connectedReceiverId()
-                                if (!consent.isCurrentLoad(requestId, id)) return@setResultCallback
-                                if (result.status.isSuccess) {
-                                    pendingPlayback = requestId
-                                    checkPlayback(client)
-                                } else {
-                                    consent.completeLoad(requestId, id)
-                                    loadFailed = true
-                                }
-                            }
-                        }.onFailure {
-                            if (consent.completeLoad(requestId, manager.currentCastSession.connectedReceiverId())) {
-                                NuvioToastController.show(failedLabel)
-                            }
+        },
+        onDisconnect = {
+            consent.updateReceiver(null)
+            runCatching { manager.endCurrentSession(true) }
+                .onFailure { NuvioToastController.show(failedLabel) }
+        },
+        onTogglePlayback = {
+            runCatching {
+                manager.currentCastSession?.takeIf { it.isConnected }?.remoteMediaClient?.let { client ->
+                    val result = if (client.isPlaying) client.pause() else client.play()
+                    result.setResultCallback {
+                        if (!it.status.isSuccess) NuvioToastController.show(failedLabel)
+                    }
+                }
+            }.onFailure { NuvioToastController.show(failedLabel) }
+        },
+        onPlay = { contentType ->
+            val session = manager.currentCastSession?.takeIf { it.isConnected }
+            val client = session?.remoteMediaClient
+            loadFailed = false
+            val requestId = consent.beginLoad(session.connectedReceiverId())
+            if (client == null || requestId == null) {
+                if (requestId != null) consent.completeLoad(requestId, null)
+                NuvioToastController.show(failedLabel)
+            } else {
+                // No title, URL query, tracking token or source headers
+                // are copied into Cast metadata or diagnostics.
+                runCatching {
+                    val mediaInfo = MediaInfo.Builder(sourceUrl)
+                        .setContentUrl(sourceUrl)
+                        .setStreamType(MediaInfo.STREAM_TYPE_BUFFERED)
+                        .setContentType(contentType)
+                        .build()
+                    val request = MediaLoadRequestData.Builder()
+                        .setMediaInfo(mediaInfo)
+                        .setAutoplay(true)
+                        .setCurrentTime(resumePositionMs.coerceIn(0L, 172_800_000L))
+                        .build()
+                    client.load(request).setResultCallback { result ->
+                        val currentSession = manager.currentCastSession?.takeIf { it.isConnected }
+                        val id = currentSession.connectedReceiverId()
+                        if (!consent.isCurrentLoad(requestId, id)) return@setResultCallback
+                        if (result.status.isSuccess) {
+                            pendingPlayback = requestId
+                            checkPlayback(client)
+                        } else {
+                            consent.completeLoad(requestId, id)
+                            loadFailed = true
                         }
                     }
-                },
-            ) {
-                if (consent.loading) CircularProgressIndicator(modifier = Modifier.size(20.dp))
-                else Text(stringResource(Res.string.player_cast_sender_play))
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(
-                    enabled = hasRemoteMedia && !consent.loading,
-                    onClick = {
-                        runCatching {
-                            manager.currentCastSession?.takeIf { it.isConnected }?.remoteMediaClient?.let { client ->
-                                val result = if (client.isPlaying) client.pause() else client.play()
-                                result.setResultCallback {
-                                    if (!it.status.isSuccess) NuvioToastController.show(failedLabel)
-                                }
-                            }
-                        }.onFailure { NuvioToastController.show(failedLabel) }
-                    },
-                ) {
-                    Text(stringResource(if (remotePlaying) Res.string.player_cast_sender_pause
-                        else Res.string.player_cast_sender_resume))
-                }
-                OutlinedButton(onClick = {
-                    consent.updateReceiver(null)
-                    runCatching { manager.endCurrentSession(true) }
-                        .onFailure { NuvioToastController.show(failedLabel) }
-                }) {
-                    Text(stringResource(Res.string.player_cast_sender_stop))
+                }.onFailure {
+                    if (consent.completeLoad(requestId, manager.currentCastSession.connectedReceiverId())) {
+                        NuvioToastController.show(failedLabel)
+                    }
                 }
             }
-        }
-    }
+        },
+    )
 }
 
 private fun CastSession?.connectedReceiverId(): String? {
