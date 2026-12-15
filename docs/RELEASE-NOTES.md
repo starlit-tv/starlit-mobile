@@ -1,3 +1,18 @@
+## Starlit 2.1.0
+
+### Android playback and casting
+
+- Control playback, seeking, volume, audio tracks and captions from your phone while casting. Playback continues on the phone until the receiver starts the selected video. Disconnect to resume on the phone at the TV's position.
+- Open screen mirroring settings from the player when a source cannot be cast directly.
+- Keep Close and Copy sanitized report within reach in landscape. Diagnostics now show playback time in hours, minutes and seconds and adapt the layout to the available space.
+- Adjust subtitle size and vertical position over a wider range during local playback and screen mirroring.
+
+### Mobile data and P2P playback
+
+- Confirm before using mobile or metered data for P2P playback, including when leaving Wi-Fi. Starlit remembers your metered playback profile separately.
+- See estimated download notices every 500 MB on metered connections. These notices do not limit usage.
+- Choose the lightning profile to start playback with a shorter buffer. Slower or unstable connections may need a larger buffer.
+
 ## Starlit 2.0.0
 
 ### Mobile
