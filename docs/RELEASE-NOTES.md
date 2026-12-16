@@ -1,3 +1,11 @@
+## Starlit 2.1.1
+
+### Android P2P playback
+
+- Fix Android P2P playback getting stuck when switching between movies or cancelling a stream before it starts.
+- Tear down previous torrent sessions cleanly when changing streams, apply bounded timeouts to native engine operations, and recover automatically if the native engine becomes unresponsive.
+- Use in-memory P2P storage when disk cache is set to none.
+
 ## Starlit 2.1.0
 
 ### Android playback and casting
