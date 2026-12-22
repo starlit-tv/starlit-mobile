@@ -96,7 +96,7 @@ internal fun LibrarySavedControls(
         }
 
         if (layoutMode == LibraryLayoutMode.VERTICAL) {
-            LibraryFacetControls(
+            LibraryFacetChips(
                 projection = verticalProjection,
                 watchedFilter = watchedFilter,
                 onGenreSelected = onGenreSelected,
@@ -131,51 +131,68 @@ internal fun LibraryFacetControls(
     onWatchedFilterSelected: (LibraryWatchedFilter) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val all = stringResource(Res.string.library_filter_all)
     Row(
         modifier = modifier.horizontalScroll(rememberScrollState()),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        NuvioDropdownChip(
-            title = stringResource(Res.string.library_filter_genre),
-            label = projection.selectedGenre ?: all,
-            selectedKey = projection.selectedGenre.orEmpty(),
-            options = listOf(NuvioDropdownOption("", all)) + projection.availableGenres.map {
-                NuvioDropdownOption(it.key, "${it.key} (${it.count})")
-            },
-            enabled = projection.availableGenres.isNotEmpty(),
-            onSelected = { onGenreSelected(it.key.ifBlank { null }) },
-        )
-        NuvioDropdownChip(
-            title = stringResource(Res.string.library_filter_year),
-            label = projection.selectedYear ?: all,
-            selectedKey = projection.selectedYear.orEmpty(),
-            options = listOf(NuvioDropdownOption("", all)) + projection.availableYears.map {
-                NuvioDropdownOption(it.key, "${it.key} (${it.count})")
-            },
-            enabled = projection.availableYears.isNotEmpty(),
-            onSelected = { onYearSelected(it.key.ifBlank { null }) },
-        )
-        val watchedLabel = stringResource(Res.string.library_watched_filter_watched)
-        val unwatchedLabel = stringResource(Res.string.library_watched_filter_unwatched)
-        NuvioDropdownChip(
-            title = stringResource(Res.string.library_filter_watched),
-            label = when (watchedFilter) {
-                LibraryWatchedFilter.ALL -> all
-                LibraryWatchedFilter.WATCHED -> watchedLabel
-                LibraryWatchedFilter.UNWATCHED -> unwatchedLabel
-            },
-            selectedKey = watchedFilter.name,
-            options = listOf(
-                NuvioDropdownOption(LibraryWatchedFilter.ALL.name, all),
-                NuvioDropdownOption(LibraryWatchedFilter.WATCHED.name, watchedLabel),
-                NuvioDropdownOption(LibraryWatchedFilter.UNWATCHED.name, unwatchedLabel),
-            ),
-            onSelected = { option ->
-                LibraryWatchedFilter.entries.firstOrNull { it.name == option.key }?.let(onWatchedFilterSelected)
-            },
+        LibraryFacetChips(
+            projection = projection,
+            watchedFilter = watchedFilter,
+            onGenreSelected = onGenreSelected,
+            onYearSelected = onYearSelected,
+            onWatchedFilterSelected = onWatchedFilterSelected,
         )
     }
+}
+
+@Composable
+private fun LibraryFacetChips(
+    projection: LibraryVerticalProjection,
+    watchedFilter: LibraryWatchedFilter,
+    onGenreSelected: (String?) -> Unit,
+    onYearSelected: (String?) -> Unit,
+    onWatchedFilterSelected: (LibraryWatchedFilter) -> Unit,
+) {
+    val all = stringResource(Res.string.library_filter_all)
+    NuvioDropdownChip(
+        title = stringResource(Res.string.library_filter_genre),
+        label = projection.selectedGenre ?: all,
+        selectedKey = projection.selectedGenre.orEmpty(),
+        options = listOf(NuvioDropdownOption("", all)) + projection.availableGenres.map {
+            NuvioDropdownOption(it.key, "${it.key} (${it.count})")
+        },
+        enabled = projection.availableGenres.isNotEmpty(),
+        onSelected = { onGenreSelected(it.key.ifBlank { null }) },
+    )
+    NuvioDropdownChip(
+        title = stringResource(Res.string.library_filter_year),
+        label = projection.selectedYear ?: all,
+        selectedKey = projection.selectedYear.orEmpty(),
+        options = listOf(NuvioDropdownOption("", all)) + projection.availableYears.map {
+            NuvioDropdownOption(it.key, "${it.key} (${it.count})")
+        },
+        enabled = projection.availableYears.isNotEmpty(),
+        onSelected = { onYearSelected(it.key.ifBlank { null }) },
+    )
+    val watchedLabel = stringResource(Res.string.library_watched_filter_watched)
+    val unwatchedLabel = stringResource(Res.string.library_watched_filter_unwatched)
+    NuvioDropdownChip(
+        title = stringResource(Res.string.library_filter_watched),
+        label = when (watchedFilter) {
+            LibraryWatchedFilter.ALL -> all
+            LibraryWatchedFilter.WATCHED -> watchedLabel
+            LibraryWatchedFilter.UNWATCHED -> unwatchedLabel
+        },
+        selectedKey = watchedFilter.name,
+        options = listOf(
+            NuvioDropdownOption(LibraryWatchedFilter.ALL.name, all),
+            NuvioDropdownOption(LibraryWatchedFilter.WATCHED.name, watchedLabel),
+            NuvioDropdownOption(LibraryWatchedFilter.UNWATCHED.name, unwatchedLabel),
+        ),
+        onSelected = { option ->
+            LibraryWatchedFilter.entries.firstOrNull { it.name == option.key }?.let(onWatchedFilterSelected)
+        },
+    )
 }
 
 internal fun LazyListScope.libraryVerticalContent(
