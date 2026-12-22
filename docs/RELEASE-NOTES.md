@@ -1,3 +1,10 @@
+## Starlit 2.1.2
+
+### Library
+
+- Fix a crash when opening Library or switching to grid view on mobile caused by nested horizontal scrolling in the filter bar.
+- Preserve horizontal scrolling across list, type, genre, year, watched and sort filters in grid view.
+
 ## Starlit 2.1.1
 
 ### Android P2P playback
