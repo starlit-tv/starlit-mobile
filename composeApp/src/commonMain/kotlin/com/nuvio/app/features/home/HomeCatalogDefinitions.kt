@@ -40,8 +40,13 @@ fun buildAddonCatalogRefreshSignature(addons: List<ManagedAddon>): List<String> 
         signature.value()
     }.sorted()
 
-fun buildHomeCatalogDefinitions(addons: List<ManagedAddon>): List<HomeCatalogDefinition> =
-    addons.enabledAddons().mapNotNull { addon ->
+fun buildHomeCatalogDefinitions(addons: List<ManagedAddon>): List<HomeCatalogDefinition> {
+    // Each lookup blocks the caller, so resolve every distinct string once.
+    val titleTemplate by lazy(LazyThreadSafetyMode.NONE) {
+        runBlocking { getString(Res.string.home_catalog_default_title) }
+    }
+    val typeLabels = mutableMapOf<String, String>()
+    return addons.enabledAddons().mapNotNull { addon ->
         val manifest = addon.manifest ?: return@mapNotNull null
         addon to manifest
     }.flatMap { (addon, manifest) ->
@@ -50,13 +55,13 @@ fun buildHomeCatalogDefinitions(addons: List<ManagedAddon>): List<HomeCatalogDef
             .map { catalog ->
                 HomeCatalogDefinition(
                     key = "${manifest.id}:${catalog.type}:${catalog.id}",
-                    defaultTitle = runBlocking {
-                        getString(
-                            Res.string.home_catalog_default_title,
-                            catalog.name,
-                            localizedMediaTypeLabel(catalog.type),
-                        )
-                    },
+                    defaultTitle = formatCatalogTitle(
+                        template = titleTemplate,
+                        catalogName = catalog.name,
+                        typeLabel = typeLabels.getOrPut(catalog.type) {
+                            localizedMediaTypeLabel(catalog.type)
+                        },
+                    ),
                     catalogName = catalog.name,
                     addonName = addon.displayTitle,
                     manifestUrl = addon.manifestUrl,
@@ -67,6 +72,15 @@ fun buildHomeCatalogDefinitions(addons: List<ManagedAddon>): List<HomeCatalogDef
                 )
             }
     }.distinctBy(HomeCatalogDefinition::key)
+}
+
+private val catalogTitleArgument = Regex("""%([12])\$[ds]""")
+
+/** Fills both arguments in one pass, so a catalogue named "%2$s" stays as it is. */
+internal fun formatCatalogTitle(template: String, catalogName: String, typeLabel: String): String =
+    catalogTitleArgument.replace(template) { argument ->
+        if (argument.groupValues[1] == "1") catalogName else typeLabel
+    }
 
 private fun buildHomeCatalogDescriptorSignature(
     addon: ManagedAddon,

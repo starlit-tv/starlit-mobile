@@ -88,6 +88,7 @@ internal class AndroidP2pSession(
     private val defaultTrackers: List<String>,
     private val unknownErrorFallback: () -> String,
     private val isP2pEnabled: () -> Boolean = { true },
+    private val clearSavedMetadata: () -> Unit = {},
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
     private val diagnostics: AndroidP2pDiagnostics = object : AndroidP2pDiagnostics {},
     private val stopStreamTimeoutMs: Long = 5_000L,
@@ -186,6 +187,8 @@ internal class AndroidP2pSession(
             try {
                 val activeEngine = ensureHealthyEngine(resolveEngineKey(false), forceRecreate = false)
                 removeTorrentsExcept(keepHash = null)
+                // Torrents from earlier sessions are not loaded, so the engine cannot remove them.
+                clearSavedMetadata()
                 if (!_cacheState.value.hasMeasurement) {
                     delay(statsSampleIntervalMs + 100L)
                     val initial = activeEngine.stats.value
@@ -831,7 +834,11 @@ internal class AndroidP2pSession(
                     warmRetentionGeneration == generation && _state.value is P2pStreamingState.Idle
                 }
                 if (shouldEvict) {
-                    removeTorrentsExcept(keepHash = null)
+                    // Closing saves the torrent, so playing it again skips the metadata
+                    // lookup. Without a persistent cache, leave nothing behind.
+                    if (engineConfigKey?.diskCacheCapacityBytes == 0L) {
+                        removeTorrentsExcept(keepHash = null)
+                    }
                     closeEngineLocked()
                 }
             }

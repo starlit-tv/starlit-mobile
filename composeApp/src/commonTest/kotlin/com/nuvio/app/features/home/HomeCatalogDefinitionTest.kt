@@ -32,6 +32,16 @@ class HomeCatalogDefinitionTest {
     }
 
     @Test
+    fun `catalogue titles fill each argument once and in any order`() {
+        assertEquals("Popular - Movies", formatCatalogTitle("%1\$s - %2\$s", "Popular", "Movies"))
+        assertEquals("Movies: Popular", formatCatalogTitle("%2\$s: %1\$s", "Popular", "Movies"))
+        assertEquals(
+            "%2\$s 100% \$1 - Movies",
+            formatCatalogTitle("%1\$s - %2\$s", "%2\$s 100% \$1", "Movies"),
+        )
+    }
+
+    @Test
     fun `addon refresh signature tracks unresolved terminal and loaded manifest states`() {
         val pendingAddon = ManagedAddon(
             manifestUrl = "https://example.test/manifest.json",

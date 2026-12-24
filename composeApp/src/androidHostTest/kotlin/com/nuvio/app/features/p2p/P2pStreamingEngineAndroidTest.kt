@@ -11,6 +11,7 @@ import com.nuvio.engine.NuvioTorrentFile
 import com.nuvio.engine.NuvioTorrentProfile
 import com.nuvio.engine.NuvioUploadMode
 import java.io.File
+import kotlin.io.path.createTempDirectory
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -161,6 +162,8 @@ class P2pStreamingEngineAndroidTest {
         var configureNextEngine: (FakeAndroidEngineHandle) -> Unit = {}
         var p2pEnabled = true
         var profile = P2pTorrentProfile.BALANCED
+        var cacheSize = P2pCacheSize.GB_2
+        var savedMetadataClears = 0
 
         val factory = AndroidP2pEngineFactory { _ ->
             val handle = FakeAndroidEngineHandle(engines.size + 1, log)
@@ -185,12 +188,13 @@ class P2pStreamingEngineAndroidTest {
                     metered = metered,
                     uploadEnabled = true,
                     torrentProfile = harness.profile,
-                    diskCacheCapacityBytes = P2pCacheSize.GB_2.bytes,
+                    diskCacheCapacityBytes = harness.cacheSize.bytes,
                 )
             },
             defaultTrackers = listOf("udp://tracker.example:1337/announce"),
             unknownErrorFallback = { "unknown" },
             isP2pEnabled = { harness.p2pEnabled },
+            clearSavedMetadata = { harness.savedMetadataClears += 1 },
             ioDispatcher = dispatcher,
             stopStreamTimeoutMs = 5_000L,
             removeTorrentTimeoutMs = 5_000L,
@@ -584,8 +588,28 @@ class P2pStreamingEngineAndroidTest {
     }
 
     @Test
-    fun idleWarmRetentionEvictsRetainedTorrentAndClosesEngine() = runTest {
+    fun idleWarmRetentionClosesEngineAndKeepsSavedMetadata() = runTest {
         val harness = FakeEngineHarness()
+        val session = createSession(harness, warmRetentionMs = 5_000L)
+
+        session.startStream(P2pStreamRequest(hashA, fileIdx = 0))
+        session.stopStream().join()
+        advanceTimeBy(5_001L)
+        runCurrent()
+
+        // Removing the torrent would delete the metadata the engine saves on close.
+        val firstEngine = harness.engines.single()
+        assertEquals(emptyList(), firstEngine.removedTorrents)
+        assertEquals(1, firstEngine.shutdownCalls)
+
+        session.startStream(P2pStreamRequest(hashA, fileIdx = 0))
+        assertEquals(listOf(hashA), harness.engines[1].addedHashes)
+        session.shutdown().join()
+    }
+
+    @Test
+    fun idleWarmRetentionWithoutPersistentCacheEvictsRetainedTorrentAndClosesEngine() = runTest {
+        val harness = FakeEngineHarness().apply { cacheSize = P2pCacheSize.NONE }
         val session = createSession(harness, warmRetentionMs = 5_000L)
 
         session.startStream(P2pStreamRequest(hashA, fileIdx = 0))
@@ -666,9 +690,30 @@ class P2pStreamingEngineAndroidTest {
         val result = session.clearCache()
         assertTrue(hashA in engine.removedTorrents)
         assertEquals(1, engine.reclaimCalls)
+        assertEquals(1, harness.savedMetadataClears)
         assertEquals(500L, result.reclaimedBytes)
         assertEquals(0L, result.remainingBytes)
         session.shutdown().join()
+    }
+
+    @Test
+    fun deletingSavedMetadataKeepsPeerNetworkState() {
+        val state = createTempDirectory("starlit-p2p-state").toFile()
+        try {
+            val engineState = File(state, "nuvio-engine-state")
+            val resume = File(engineState, "resume").apply { mkdirs() }
+            File(resume, "$hashA.resume").writeText("saved")
+            File(resume, "$hashB.pieces.resume").writeText("saved")
+            val dht = File(engineState, "session.dht").apply { writeText("dht") }
+
+            deleteSavedTorrentMetadata(state)
+
+            assertEquals(emptyList(), resume.list().orEmpty().toList())
+            assertTrue(dht.isFile)
+            deleteSavedTorrentMetadata(File(state, "missing"))
+        } finally {
+            state.deleteRecursively()
+        }
     }
 
     @Test
