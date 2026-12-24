@@ -90,6 +90,13 @@ internal fun buildNuvioEngineConfig(
     )
 }
 
+/** Deletes what the engine saved about torrents, keeping its peer network state. */
+internal fun deleteSavedTorrentMetadata(stateDirectory: File) {
+    File(stateDirectory, "nuvio-engine-state/resume")
+        .listFiles { file -> file.name.endsWith(".resume") }
+        ?.forEach(File::delete)
+}
+
 internal fun unexpectedStreamStopError(
     requestId: Long,
     eventStreamId: String?,
@@ -215,6 +222,9 @@ actual object P2pStreamingEngine {
             P2pSettingsRepository.ensureLoaded()
             P2pSettingsRepository.uiState.value.p2pEnabled
         },
+        clearSavedMetadata = {
+            appContext?.let { deleteSavedTorrentMetadata(engineStateDirectory(it)) }
+        },
         ioDispatcher = Dispatchers.IO,
         diagnostics = diagnostics,
     )
@@ -251,9 +261,12 @@ actual object P2pStreamingEngine {
         )
     }
 
+    private fun engineStateDirectory(context: Context) =
+        File(context.noBackupFilesDir, "nuvio-engine/state")
+
     private fun createEngineHandle(configKey: AndroidP2pEngineKey): AndroidP2pEngineHandle {
         val context = appContext ?: throw P2pStreamingException("P2P streaming engine is not initialized")
-        val stateDirectory = File(context.noBackupFilesDir, "nuvio-engine/state")
+        val stateDirectory = engineStateDirectory(context)
         val cacheDirectory = File(context.cacheDir, "nuvio-engine/payload")
         check(stateDirectory.mkdirs() || stateDirectory.isDirectory) {
             "Could not create the Nuvio Engine state directory"
