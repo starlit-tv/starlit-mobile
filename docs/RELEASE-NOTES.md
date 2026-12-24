@@ -1,3 +1,15 @@
+## Starlit 2.1.3
+
+### Android P2P playback
+
+- Find torrent details sooner when some trackers are slow or do not answer, by looking up trackers in parallel and trying more peers at once.
+- Keep the details of the last played torrent when the P2P engine goes idle, so playing it again does not have to search for them. Clear torrent cache also removes these details.
+- Close the P2P engine without waiting several seconds for trackers, and wake the phone less often while the engine is open.
+
+### Home
+
+- Do less work when refreshing catalogue rows.
+
 ## Starlit 2.1.2
 
 ### Library
